@@ -4,9 +4,13 @@
 Desenvolvido por KaLeK · Developed by KaLeK
 
 <p>
-<a href="https://github.com/IntuneOverseer/ELBash/releases/download/v0.2.7/ELBash-v0.2.7.zip"><img src="docs/btn-estudar.png" alt="Clique aqui, vamos estudar" height="48"></a>
-<a href="https://github.com/IntuneOverseer/ELBash/releases/download/v0.2.7/ELBash-v0.2.7.zip"><img src="docs/btn-study.png" alt="Click here, let's study" height="48"></a>
+<a href="https://intuneoverseer.github.io/ELBash/"><img src="docs/btn-estudar.png" alt="Clique aqui, vamos estudar" height="48"></a>
+<a href="https://intuneoverseer.github.io/ELBash/"><img src="docs/btn-study.png" alt="Click here, let's study" height="48"></a>
 </p>
+
+**Abrir no navegador / Open in your browser:** https://intuneoverseer.github.io/ELBash/  
+Para usar sem internet / For offline use: [baixar o .zip / download the .zip](https://github.com/IntuneOverseer/ELBash/releases/download/v0.2.7/ELBash-v0.2.7.zip)
+
 <p>
 <a href="#conheça-o-elbash"><img src="docs/btn-conheca.png" alt="Conheça o ELBash" height="48"></a>
 <a href="#meet-elbash"><img src="docs/btn-meet.png" alt="Meet ELBash" height="48"></a>
@@ -15,15 +19,15 @@ Desenvolvido por KaLeK · Developed by KaLeK
 ![Terminal Linux real no navegador, com dica de comando / Real Linux terminal in the browser](docs/1-terminal.png)
 
 ## Conheça o ELBash
-Um Linux de verdade dentro do navegador, para treinar comandos e se preparar para o trabalho e para os exames LPI. Sem instalar nada e sem internet depois de baixado.
+Um Linux de verdade dentro do navegador, para treinar comandos e se preparar para o trabalho e para os exames LPI. Sem instalar nada: abre pelo link no navegador, ou baixe para usar sem internet.
 
 ### Como surgiu o nome
 **E.L.B.** são as iniciais de **Emmett Lathrop Brown**, o Doc Brown de *De Volta para o Futuro*. Somado a **Bash**, o shell do Linux, virou **ELBash**. É só uma homenagem de fã: o projeto não tem ligação com o filme nem com seus donos.
 
 ### Comece em 3 passos
-1. Clique em **Clique aqui, vamos estudar** e baixe o arquivo .zip.
-2. Extraia a pasta e abra o `ELBash-v0.2.7.html` no Edge ou no Chrome.
-3. Espere o Linux ligar e pratique. Usuário `aluno`, senha do sudo `aluno`.
+1. Clique em **Clique aqui, vamos estudar**. O ELBash abre no navegador (Edge ou Chrome).
+2. Na primeira vez são cerca de 60 MB; espere carregar e o Linux ligar.
+3. Pratique. Usuário `aluno`, senha do sudo `aluno`.
 
 ### O que tem
 - Terminal com Linux real (kernel 6.8, bash, Ubuntu 18.04 i386), usando v86
@@ -50,15 +54,15 @@ Limites: sem rede dentro do Linux, sem systemd, e os arquivos criados somem ao r
 ![Temas / Themes](docs/5-temas.png)
 
 ## Meet ELBash
-A real Linux running inside your browser, to practise commands and get ready for work and for the LPI exams. Nothing to install, and no internet needed once downloaded.
+A real Linux running inside your browser, to practise commands and get ready for work and for the LPI exams. Nothing to install: open the link in your browser, or download it to use offline.
 
 ### Where the name comes from
 **E.L.B.** stands for **Emmett Lathrop Brown**, Doc Brown from *Back to the Future*. Add **Bash**, the Linux shell, and you get **ELBash**. It is a fan tribute only: the project is not affiliated with the film or its owners.
 
 ### Start in 3 steps
-1. Click **Click here, let's study** and download the .zip file.
-2. Extract the folder and open `ELBash-v0.2.7.html` in Edge or Chrome.
-3. Wait for Linux to boot and practise. User `aluno`, sudo password `aluno`.
+1. Click **Click here, let's study**. ELBash opens in your browser (Edge or Chrome).
+2. The first load is about 60 MB; wait for the page and for Linux to boot.
+3. Practise. User `aluno`, sudo password `aluno`.
 
 ### What is inside
 - Terminal with a real Linux (kernel 6.8, bash, Ubuntu 18.04 i386), powered by v86
