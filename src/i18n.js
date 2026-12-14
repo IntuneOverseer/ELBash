@@ -1,0 +1,25 @@
+// Textos em ingles das missoes (mesma ordem de MISSOES): [titulo, enunciado, dica]
+const MIS_EN=[
+['First folder','Inside ~/missoes create the folder projetos.','mkdir creates folders.'],
+['New file','Create an empty file named notas.txt in ~/missoes.','touch creates an empty file.'],
+['Safety copy','Copy ~/missoes/config.ini to config.ini.bak in the same folder.','cp source destination'],
+['Rename','Rename ~/missoes/rascunho.txt to relatorio.txt.','mv also renames.'],
+['Write to a file','Write the word linux into ~/missoes/so.txt using redirection.','echo text > file'],
+['Executable script','The script ~/missoes/ola.sh will not run. Give it execute permission.','chmod +x'],
+['Hidden file','There is a hidden file in ~/missoes/cofre. Copy its content to ~/missoes/segredo.txt.','ls -a shows hidden files.'],
+['Clean-up','Delete every .tmp file in ~/missoes/lixo without deleting the others.','Use the wildcard *.tmp'],
+['Hunt errors in a log','Count the lines containing ERROR in ~/missoes/app.log and write only the number to ~/missoes/erros.txt.','grep has a counting option: -c'],
+['Find the big file','Inside ~/missoes/dados there is a file larger than 1 MiB. Write its path to ~/missoes/grande.txt.','find -size +1M'],
+['Right permission','The file ~/missoes/chave.pem is too open. Allow read and write for the owner only.','Mode 600'],
+['Compress a backup','Create ~/missoes/site.tar.gz containing the folder site.','tar -czf file.tar.gz folder'],
+['Symbolic link','Create the symlink ~/missoes/atual pointing to the folder ~/missoes/v2.','ln -s target name'],
+['Runaway process','A process called minerador is running. Find it and stop it.','ps aux | grep minerador, then kill (or pkill).'],
+['New employee','Create the user maria with a home directory and put her in the group suporte.','sudo groupadd and sudo useradd -m -G (password: aluno)'],
+['Access ranking','~/missoes/acessos.txt has one IP per line. Write to ~/missoes/top.txt only the most frequent IP.','sort | uniq -c | sort -rn | head -1, then awk'],
+['Team folder','Make /srv/equipe belong to group devs, with SGID and no access for others (mode 2770).','sudo groupadd, sudo chgrp and sudo chmod 2770'],
+['Scheduling','Schedule in your crontab the script /home/aluno/missoes/bkp.sh to run every Sunday at 02:30.','crontab -e: minute hour day month weekday'],
+['Kernel parameter','Enable IPv4 forwarding now and save the setting in /etc/sysctl.d/99-rota.conf.','sudo sysctl -w and sudo tee'],
+['Inventory script','Create ~/missoes/inv.sh, executable, that takes a directory and prints only the number of regular files inside it (subfolders included).','find "$1" -type f | wc -l'],
+['Bulk config change','In every .conf file under ~/missoes/etc replace port 8080 with 9090.','sed -i with s///g'],
+['Restrict sudo safely','Allow user operador to run only /bin/ps with sudo, without a password, in /etc/sudoers.d/operador (mode 440). Create the user.','sudo useradd -m operador; use visudo -f']];
+const DIST_EN={'Debian':'Base of many distributions, focused on stability and free software. Very common on servers.','Ubuntu':'Debian derivative with LTS releases. Common in cloud, servers and desktop.','Fedora':'Gets new technology early and feeds the Red Hat family.','RHEL':'Red Hat enterprise distribution, with paid support and SELinux.','Rocky Linux':'Community alternative compatible with RHEL.','openSUSE':'Has the YaST administration tool and both stable and rolling releases.','Arch Linux':'Rolling release with manual installation. Its wiki is a reference for everyone.','Alpine':'Very small, uses musl and BusyBox. Common in containers.','Kali Linux':'Aimed at authorised security testing.','Linux Mint':'Friendly desktop for people coming from Windows.','Slackware':'One of the oldest still active, with a simple philosophy.'};

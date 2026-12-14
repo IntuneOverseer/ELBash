@@ -1,0 +1,176 @@
+#1
+Sistema|Quem iniciou o desenvolvimento do kernel Linux em 1991?|Linus Torvalds|Richard Stallman|Ken Thompson|Andrew Tanenbaum|Linus Torvalds publicou o kernel em 1991. Stallman iniciou o projeto GNU.
+Sistema|O que o projeto GNU fornece a um sistema Linux típico?|Ferramentas como shell, compilador e utilitários|O kernel Linux|O firmware da placa-mãe|Somente a interface gráfica|GNU fornece bash, coreutils, gcc e outros; o kernel é o Linux.
+Sistema|Qual licença cobre o kernel Linux?|GPL versão 2|MIT|BSD de 3 cláusulas|Apache 2.0|O kernel é distribuído sob a GPLv2.
+Sistema|Qual distribuição usa pacotes .deb?|Debian|Fedora|openSUSE|Arch Linux|Debian e derivadas usam .deb; Fedora e openSUSE usam .rpm.
+Sistema|Qual distribuição é derivada do Debian?|Ubuntu|Fedora|Gentoo|Slackware|O Ubuntu é baseado no Debian.
+Sistema|O que significa LTS em uma distribuição?|Versão com suporte de longo prazo|Versão de testes|Sistema sem interface gráfica|Licença para servidores|LTS (Long Term Support) recebe correções por vários anos.
+Shell|Qual símbolo representa o diretório pessoal do usuário?|~|/|..|$|~ é expandido para o diretório home.
+Shell|O que o comando pwd mostra?|O diretório atual|A senha do usuário|Os processos ativos|O nome do computador|pwd = print working directory.
+Shell|Qual opção do ls mostra arquivos ocultos?|-a|-l|-h|-r|-a mostra inclusive os que começam com ponto.
+Shell|Como um arquivo é marcado como oculto no Linux?|O nome começa com um ponto|Tem o atributo H|Fica na pasta /hidden|Tem permissão 000|Arquivos iniciados com ponto não aparecem no ls comum.
+Shell|O que faz cd .. ?|Sobe um nível de diretório|Vai para a raiz|Volta ao diretório anterior|Vai para o home|.. é o diretório pai. Para o anterior use cd -.
+Shell|O que faz cd sem argumentos?|Vai para o diretório home|Vai para a raiz|Não faz nada em qualquer caso|Sobe um nível|cd sozinho leva ao $HOME.
+Shell|Qual variável guarda os diretórios onde o shell procura comandos?|PATH|HOME|SHELL|CDPATH|PATH é a lista de diretórios separados por dois-pontos.
+Shell|Como exibir o valor da variável HOME?|echo $HOME|print HOME|cat HOME|echo HOME|Sem o $ o echo imprime apenas a palavra HOME.
+Shell|Qual operador envia a saída de um comando como entrada de outro?|O pipe (barra vertical)|>|>>|&|O pipe conecta stdout de um ao stdin do outro.
+Shell|O que faz o operador > em um redirecionamento?|Grava a saída no arquivo, sobrescrevendo|Acrescenta ao fim do arquivo|Lê o arquivo como entrada|Executa em segundo plano|> sobrescreve; >> acrescenta.
+Shell|Como acrescentar uma linha ao fim de um arquivo sem apagar o conteúdo?|echo texto >> arq|echo texto > arq|echo texto < arq|cat arq > texto|>> acrescenta.
+Shell|Qual atalho interrompe o comando em execução no terminal?|Ctrl+C|Ctrl+Z|Ctrl+D|Ctrl+L|Ctrl+C envia SIGINT. Ctrl+Z apenas suspende.
+Shell|Qual tecla completa nomes de arquivos e comandos no bash?|Tab|Esc|F1|Insert|Tab faz o autocompletar.
+Shell|O que o comando history exibe?|Os comandos digitados anteriormente|O log do kernel|Os logins no sistema|As alterações de arquivos|history lista o histórico do shell.
+Ajuda|Qual comando abre o manual de outro comando?|man|help-me|doc|manual|man ls abre a página de manual do ls.
+Ajuda|Dentro do man, qual tecla encerra a leitura?|q|x|Esc|Ctrl+S|O man usa um paginador; q sai.
+Ajuda|Qual opção costuma mostrar um resumo de uso de um comando?|--help|--info-all|--man|--usage-full|A maioria dos comandos GNU aceita --help.
+Ajuda|Qual comando pesquisa nas descrições das páginas de manual?|apropos|whereis|locate|which|apropos equivale a man -k.
+Arquivos|Qual comando cria um diretório?|mkdir|mkfile|newdir|md5sum|mkdir cria diretórios.
+Arquivos|Qual opção do mkdir cria toda a árvore de diretórios pais?|-p|-r|-a|-f|mkdir -p a/b/c cria os pais que faltarem.
+Arquivos|Qual comando cria um arquivo vazio ou atualiza sua data?|touch|new|cat -n|blank|touch atualiza a data e cria o arquivo se não existir.
+Arquivos|Qual comando move ou renomeia arquivos?|mv|cp|rn|ln|mv serve para mover e renomear.
+Arquivos|O que é necessário para copiar um diretório com cp?|A opção -r|A opção -d apenas|Usar mv|Nada, cp copia sempre|cp -r copia recursivamente.
+Arquivos|Qual comando apaga um diretório vazio?|rmdir|rm sem opções|deldir|erase|rmdir remove somente diretórios vazios.
+Arquivos|Qual curinga representa exatamente um caractere?|?|*|+|#|? casa um caractere; * casa qualquer quantidade.
+Arquivos|O padrão *.log casa com:|Nomes que terminam em .log|Somente o arquivo chamado *.log|Nomes que começam com log|Todos os arquivos ocultos|* substitui qualquer sequência.
+Arquivos|Em qual diretório ficam normalmente os arquivos de configuração do sistema?|/etc|/var|/tmp|/usr|/etc concentra a configuração.
+Arquivos|Onde ficam normalmente os logs do sistema?|/var/log|/etc/log|/home/log|/boot|Dados variáveis ficam em /var.
+Arquivos|Qual é o diretório home do usuário root?|/root|/home/root|/|/usr/root|root tem home próprio em /root.
+Arquivos|Qual diretório contém o kernel e arquivos de inicialização?|/boot|/dev|/opt|/srv|/boot guarda kernel, initramfs e bootloader.
+Arquivos|O que há em /dev?|Arquivos que representam dispositivos|Programas em desenvolvimento|Documentação|Dados de usuários|/dev expõe os dispositivos como arquivos.
+Texto|Qual comando mostra as primeiras 10 linhas de um arquivo?|head|tail|first|top|head mostra o começo; tail, o fim.
+Texto|Qual comando acompanha em tempo real o fim de um log?|tail -f|head -f|cat -w|less -t|tail -f segue o arquivo conforme cresce.
+Texto|Qual comando procura um texto dentro de arquivos?|grep|find|locate|which|grep filtra linhas; find procura arquivos.
+Texto|Qual opção do grep ignora maiúsculas e minúsculas?|-i|-v|-c|-n|-i = ignore case.
+Texto|Qual comando conta as linhas de um arquivo?|wc -l|count|ls -l|sum -l|wc -l conta linhas.
+Texto|Qual comando ordena linhas de texto?|sort|order|arrange|uniq|sort ordena; uniq remove repetidas adjacentes.
+Texto|Qual editor de texto simples mostra os atalhos na parte de baixo da tela?|nano|vi|sed|awk|O nano exibe os atalhos, como ^O e ^X.
+Texto|No vi, como salvar e sair?|:wq|:q!|Ctrl+S|:x!q|:wq grava e sai; :q! sai sem salvar.
+Usuários|Qual comando mostra o nome do usuário atual?|whoami|who am|user|me|whoami imprime o usuário efetivo.
+Usuários|Qual UID pertence ao usuário root?|0|1|100|1000|UID 0 é o superusuário.
+Usuários|Em qual arquivo estão as contas de usuários locais?|/etc/passwd|/etc/users|/etc/accounts|/var/passwd|As senhas cifradas ficam em /etc/shadow.
+Usuários|Onde ficam as senhas cifradas?|/etc/shadow|/etc/passwd|/etc/group|/etc/secret|shadow só é legível por usuários privilegiados.
+Usuários|Qual comando executa um único comando como superusuário?|sudo|root|admin|runas|sudo executa com privilégio conforme /etc/sudoers.
+Permissões|Em -rw-r-----, o que o grupo pode fazer?|Apenas ler|Ler e escrever|Executar|Nada|Os três blocos são dono, grupo e outros.
+Permissões|Qual valor octal corresponde a rwx?|7|5|6|4|r=4, w=2, x=1.
+Permissões|O que faz chmod +x script.sh?|Torna o arquivo executável|Muda o dono|Criptografa o arquivo|Remove a leitura|+x adiciona permissão de execução.
+Permissões|Qual comando altera o dono de um arquivo?|chown|chmod|chgrp apenas|owner|chown muda dono (e grupo, com dono:grupo).
+Processos|Qual comando lista processos em execução?|ps|ls|jobs -all-system|proc|ps aux mostra todos os processos.
+Processos|Qual comando mostra processos em tempo real?|top|ps -once|watch -p|free|top atualiza continuamente.
+Processos|O que o sinal 9 (SIGKILL) faz?|Encerra o processo sem chance de tratamento|Pausa o processo|Recarrega a configuração|Encerra com limpeza garantida|SIGKILL não pode ser capturado nem ignorado.
+Processos|Como executar um comando em segundo plano?|Colocando & no final|Colocando ; no final|Com bg antes|Com Ctrl+C|O & libera o terminal.
+Rede|Qual comando moderno mostra os endereços IP das interfaces?|ip a|ipconfig|netcfg|show ip|ip address substitui o ifconfig.
+Rede|Qual comando testa a conectividade com outro host usando ICMP?|ping|trace|connect|ssh|ping envia echo request.
+Rede|Qual endereço é o de loopback IPv4?|127.0.0.1|192.168.0.1|10.0.0.1|0.0.0.0|127.0.0.1 aponta para a própria máquina.
+Rede|Qual serviço traduz nomes em endereços IP?|DNS|DHCP|NTP|SMTP|DHCP distribui endereços; DNS resolve nomes.
+Arquivamento|Qual comando agrupa vários arquivos em um único arquivo?|tar|gzip|zip -d|cat -a|tar arquiva; gzip comprime um fluxo ou arquivo.
+Arquivamento|Qual opção do tar cria um novo arquivo?|-c|-x|-t|-r|c = create, x = extract, t = list.
+Arquivamento|Qual opção do tar usa compressão gzip?|-z|-j|-J|-g|-z gzip, -j bzip2, -J xz.
+Scripts|O que indica a primeira linha #!/bin/bash?|Qual interpretador executa o script|Um comentário sem efeito algum|O nome do script|A versão do Linux|É o shebang.
+Scripts|Dentro de um script, o que é $1?|O primeiro argumento|O nome do script|O código de saída|A quantidade de argumentos|$0 é o nome, $# a quantidade, $? o código de saída.
+Scripts|Qual código de saída indica sucesso?|0|1|-1|255|Zero é sucesso; outros valores indicam falha.
+#2
+Arquitetura|Qual comando lista os dispositivos PCI?|lspci|lsusb|lsmod|lsblk|lspci lista o barramento PCI.
+Arquitetura|Qual comando carrega um módulo e suas dependências?|modprobe|insmod|lsmod|modinfo|insmod não resolve dependências.
+Arquitetura|Qual diretório virtual expõe informações de processos e do kernel?|/proc|/sys/block apenas|/var/run|/opt|/proc é um sistema de arquivos virtual.
+Arquitetura|Qual comando mostra as mensagens do buffer do kernel?|dmesg|lastlog|klog-view|bootctl|dmesg exibe o ring buffer.
+Boot|No systemd, qual target equivale ao modo multiusuário sem gráfico?|multi-user.target|graphical.target|rescue.target|default.target|Equivale ao antigo runlevel 3.
+Boot|Como ver o target padrão no systemd?|systemctl get-default|systemctl default|runlevel --target|systemctl show-target|get-default consulta, set-default altera.
+Boot|Qual arquivo principal é editado para configurar o GRUB 2 antes de regenerar o menu?|/etc/default/grub|/boot/grub/menu.lst|/etc/grub.conf.d/menu|/etc/lilo.conf|Depois roda-se update-grub ou grub-mkconfig.
+Instalação|Qual partição é usada como memória virtual em disco?|swap|tmp|boot|efi|swap estende a memória quando necessário.
+Instalação|Qual sistema de arquivos é usado na partição EFI (ESP)?|FAT|ext4|XFS|NTFS|A especificação UEFI usa FAT.
+Instalação|No LVM, qual é a ordem correta?|PV, VG, LV|LV, VG, PV|VG, PV, LV|PV, LV, VG|Volume físico, grupo de volumes, volume lógico.
+Bibliotecas|Qual comando mostra as bibliotecas compartilhadas usadas por um binário?|ldd|ldconfig -u|libinfo|nm -so|ldd lista as dependências dinâmicas.
+Bibliotecas|Qual comando atualiza o cache de bibliotecas?|ldconfig|ldd|ld.so -u|libtool|ldconfig lê /etc/ld.so.conf.
+Pacotes|Qual comando instala um arquivo .deb local?|dpkg -i pacote.deb|apt-cache add pacote.deb|rpm -i pacote.deb|dpkg -L pacote.deb|dpkg -i instala sem baixar dependências.
+Pacotes|Qual comando lista os arquivos instalados por um pacote Debian?|dpkg -L pacote|dpkg -S pacote|dpkg -l pacote|apt show pacote|-L lista arquivos; -S descobre o pacote dono de um arquivo.
+Pacotes|Qual comando descobre a qual pacote RPM pertence um arquivo?|rpm -qf /caminho|rpm -ql /caminho|rpm -qi /caminho|rpm -V /caminho|-qf = query file.
+Pacotes|O que faz apt update?|Atualiza a lista de pacotes disponíveis|Atualiza todos os programas instalados|Remove pacotes órfãos|Atualiza só o kernel|Quem atualiza os programas é apt upgrade.
+Pacotes|Qual arquivo lista os repositórios do APT?|/etc/apt/sources.list|/etc/apt/repos.conf|/etc/yum.repos.d|/var/apt/list|Há também o diretório sources.list.d.
+Comandos|O que faz 2>&1?|Envia stderr para o mesmo destino de stdout|Envia stdout para um arquivo chamado 1|Executa dois comandos|Descarta os erros|O descritor 2 passa a apontar para onde o 1 aponta.
+Comandos|Para onde redirecionar para descartar uma saída?|/dev/null|/dev/zero|/tmp/null|/dev/random|/dev/null descarta tudo o que recebe.
+Comandos|Qual comando grava em arquivo e também mostra na tela?|tee|cat -t|split|dup|tee duplica o fluxo.
+Comandos|Qual comando transforma a entrada padrão em argumentos de outro comando?|xargs|tee|args|exec-in|Muito usado com find.
+Texto|Qual comando do sed substitui todas as ocorrências de a por b em cada linha?|sed 's/a/b/g' arq|sed 's/a/b/' arq|sed 'r/a/b/' arq|sed -d 'a/b' arq|A flag g troca todas as ocorrências da linha.
+Texto|Qual comando imprime o primeiro campo de /etc/passwd?|cut -d: -f1 /etc/passwd|cut -f: -d1 /etc/passwd|awk -f1 /etc/passwd|sort -k1 /etc/passwd|-d define o delimitador e -f o campo.
+Texto|O que faz uniq -c?|Conta repetições de linhas adjacentes|Conta caracteres|Ordena e conta tudo|Compara dois arquivos|Por isso costuma vir depois de sort.
+Texto|Na expressão regular ^root, o ^ significa:|Início da linha|Fim da linha|Negação da palavra|Qualquer caractere|$ marca o fim da linha.
+Texto|Qual caractere representa qualquer caractere em uma expressão regular?|.|*|?|_|O ponto casa um caractere qualquer.
+Busca|Qual comando encontra arquivos maiores que 100 MiB em /var?|find /var -type f -size +100M|find /var -size 100M|grep -size 100M /var|locate -s +100M /var|+ significa maior que.
+Busca|Qual comando encontra arquivos modificados há menos de 1 dia?|find . -mtime -1|find . -mtime +1|find . -newer 1|ls -mtime 1|-mtime -1: menos de 24 horas.
+Busca|Qual comando atualiza o banco usado pelo locate?|updatedb|locate -u|mandb|reindex|updatedb gera a base.
+Permissões|Com umask 022, arquivos novos costumam nascer com:|644|755|666|622|666 menos 022 resulta em 644.
+Permissões|O que o bit SUID faz em um executável?|Executa com o usuário efetivo do dono|Executa com o usuário de quem chamou|Impede a exclusão|Torna o arquivo oculto|Exemplo: /usr/bin/passwd.
+Permissões|Para que serve o sticky bit em um diretório como /tmp?|Só o dono do arquivo (ou root) pode apagá-lo|Impede a leitura por outros|Mantém o arquivo em memória após reiniciar|Obriga o grupo do diretório|Evita que usuários apaguem arquivos alheios.
+Permissões|O que o SGID faz em um diretório?|Novos arquivos herdam o grupo do diretório|Novos arquivos herdam o dono|Bloqueia novos arquivos|Executa o diretório como root|Muito usado em pastas de equipe.
+Sistemas de arquivos|O que diferencia um link simbólico de um hard link?|O simbólico aponta para um caminho; o hard link para o mesmo inode|O hard link funciona entre partições diferentes|O simbólico ocupa o mesmo inode|Não há diferença|Hard link não atravessa sistemas de arquivos.
+Sistemas de arquivos|Qual comando mostra o uso de espaço das partições montadas?|df -h|du -h|free -h|lsblk -s|df = sistemas de arquivos; du = diretórios.
+Sistemas de arquivos|Qual arquivo define as montagens feitas no boot?|/etc/fstab|/etc/mtab|/proc/mounts|/etc/mounts.conf|fstab é a tabela estática.
+Sistemas de arquivos|Qual comando verifica e repara um sistema de arquivos ext4?|fsck.ext4 (e2fsck) com ele desmontado|mkfs.ext4|tune2fs -l|df --repair|Nunca repare um sistema de arquivos montado.
+Shell|Qual arquivo o bash de login lê primeiro para todos os usuários?|/etc/profile|~/.bashrc|/etc/bash.logout|~/.inputrc|Depois procura ~/.bash_profile, ~/.bash_login ou ~/.profile.
+Shell|Como tornar uma variável visível para processos filhos?|export VAR=valor|set VAR=valor|local VAR=valor|env -u VAR|export coloca a variável no ambiente.
+Scripts|O que testa if [ -d "$x" ]?|Se x é um diretório existente|Se x é um arquivo comum|Se x está vazio|Se x foi declarado|-f testa arquivo comum; -z, string vazia.
+Scripts|Em um script, o que é $?|O código de saída do último comando|O PID do shell|O número de argumentos|O último argumento|$$ é o PID e $# a quantidade.
+Administração|Qual comando cria um usuário com diretório home?|useradd -m nome|useradd -r nome|usermod -c nome|userdir nome|-m cria o home.
+Administração|Como adicionar um usuário a um grupo suplementar sem remover os demais?|usermod -aG grupo usuario|usermod -G grupo usuario|useradd -g grupo usuario|groupadd usuario grupo|Sem -a os grupos suplementares são substituídos.
+Administração|Na crontab, 30 2 * * 0 significa:|Domingo às 02:30|Todo dia 30 às 02h|A cada 30 minutos aos domingos|Dia 2 de cada mês às 00:30|Ordem: minuto, hora, dia, mês, dia da semana.
+Administração|Qual comando edita a crontab do usuário?|crontab -e|cron -edit|crontab -l|at -e|-l lista, -e edita, -r remove.
+Administração|Qual variável define o idioma e sobrepõe as demais de localização?|LC_ALL|LANG|LC_CTYPE|LANGUAGE_ALL|LC_ALL tem prioridade.
+Serviços|Qual serviço sincroniza o relógio pela rede?|NTP|SMTP|SNMP|LDAP|chrony e ntpd implementam NTP.
+Serviços|Como habilitar um serviço para iniciar no boot com systemd?|systemctl enable nome|systemctl start nome|systemctl reload nome|service nome on-boot|start inicia agora; enable configura o boot.
+Serviços|Como ver os logs de uma unit no systemd?|journalctl -u nome|dmesg -u nome|systemctl log nome|tail -u nome|-u filtra por unit.
+Rede|Qual porta TCP padrão do SSH?|22|23|80|443|Telnet usa 23; HTTPS, 443.
+Rede|Quantos endereços de host utilizáveis há em uma rede /24?|254|256|255|252|Descontam-se rede e broadcast.
+Rede|Qual comando mostra as rotas?|ip route|ip link|ip neigh|hostname -r|ip r mostra a tabela de rotas.
+Rede|Qual comando mostra portas TCP em escuta?|ss -ltn|ip -ltn|netstat -r|ping -l|l = listening, t = tcp, n = numérico.
+Rede|Qual arquivo define os servidores DNS consultados?|/etc/resolv.conf|/etc/hosts.allow|/etc/hostname|/etc/networks|Pode ser gerenciado por outros serviços.
+Segurança|Qual comando edita o sudoers com verificação de sintaxe?|visudo|sudo -e /etc/passwd|sudoedit --raw|vipw|visudo evita salvar um arquivo inválido.
+Segurança|Onde fica a chave pública autorizada para login SSH de um usuário?|~/.ssh/authorized_keys|~/.ssh/known_hosts|/etc/ssh/keys|~/.ssh/id_rsa|known_hosts guarda chaves de servidores.
+#3
+Capacidade|Qual comando do pacote sysstat mostra estatísticas de E/S por dispositivo?|iostat|vmstat -n only|mpstat|pidstat -r|iostat foca em CPU e dispositivos de bloco.
+Capacidade|No vmstat, valores altos e constantes em si e so indicam:|Uso intenso de swap|Pouco uso de CPU|Disco vazio|Rede saturada|si/so = swap in e swap out.
+Capacidade|O que o load average representa no Linux?|Média de tarefas executando ou esperando, inclusive em E/S ininterruptível|Porcentagem exata de CPU|Memória livre média|Número de usuários logados|Deve ser lido junto com o número de CPUs.
+Kernel|Qual alvo do make gera um menu em modo texto para configurar o kernel?|make menuconfig|make xconfig|make defconfig|make install|menuconfig usa ncurses.
+Kernel|Onde ficam os módulos do kernel em execução?|/lib/modules/$(uname -r)|/usr/src/modules|/boot/modules.d|/etc/modules/$(uname -r)|Há um diretório por versão.
+Kernel|Qual ferramenta recria o arquivo de dependências de módulos?|depmod|modprobe -l|lsmod -d|modinfo -r|depmod gera modules.dep.
+Kernel|Qual comando altera um parâmetro do kernel em tempo de execução?|sysctl -w|modprobe -w|ulimit -k|echo em /etc/sysctl.conf|Para persistir, use /etc/sysctl.d/.
+Kernel|Qual ferramenta é comum para gerar initramfs em sistemas Debian?|update-initramfs|mkinitcpio|grub-mkimage|depmod -i|Na família Red Hat usa-se dracut.
+Inicialização|Onde o administrador coloca units próprias do systemd?|/etc/systemd/system|/usr/lib/systemd/system|/var/lib/systemd|/run/systemd/users|Arquivos em /etc têm precedência.
+Inicialização|Depois de editar uma unit, o que executar antes de reiniciar o serviço?|systemctl daemon-reload|systemctl reset|systemctl isolate|systemctl rescan|Faz o systemd reler as units.
+Inicialização|Qual comando mostra o tempo gasto por cada unit no boot?|systemd-analyze blame|systemctl --boot-time|journalctl --time|uptime -p|blame ordena pelo tempo.
+Armazenamento|Qual ferramenta administra RAID por software no Linux?|mdadm|lvm raidctl|raidtab-edit|parted -r|mdadm cria e monitora arrays md.
+Armazenamento|Qual nível de RAID faz apenas distribuição, sem redundância?|RAID 0|RAID 1|RAID 5|RAID 6|A falha de um disco perde o array.
+Armazenamento|Quantos discos o RAID 5 exige no mínimo?|3|2|4|5|Usa o equivalente a um disco para paridade.
+Armazenamento|Qual arquivo mostra o estado dos arrays md?|/proc/mdstat|/proc/raid|/var/log/md|/sys/raidinfo|Mostra sincronização e discos com falha.
+Armazenamento|Como aumentar um volume lógico e o ext4 em um único comando?|lvextend -r -L +1G /dev/vg/lv|lvcreate -r +1G /dev/vg/lv|vgextend -L +1G /dev/vg/lv|resize2fs +1G vg|-r redimensiona o sistema de arquivos junto.
+Armazenamento|O que é um snapshot LVM?|Uma visão do volume em um instante usando cópia na escrita|Um backup completo em fita|Uma cópia de RAID 1|A imagem do kernel|Não substitui backup.
+Armazenamento|Qual ferramenta cria volumes cifrados LUKS?|cryptsetup|gpg-disk|luksctl|mkfs.crypt|cryptsetup luksFormat e luksOpen.
+Rede avançada|Qual ferramenta captura pacotes na linha de comando?|tcpdump|ss -c|ip monitor addr|traceroute|Ex.: tcpdump -ni eth0 port 53.
+Rede avançada|O que o nmap faz?|Varre hosts e portas|Configura rotas|Mapeia discos|Traduz endereços|Use apenas em redes autorizadas.
+Rede avançada|Como ativar o roteamento IPv4?|sysctl -w net.ipv4.ip_forward=1|ip route enable|iptables -P ROUTE ACCEPT|ifconfig forward on|ip_forward controla o encaminhamento.
+Manutenção|Qual sequência clássica compila software a partir do código com autotools?|./configure, make, make install|make install, make, configure|configure, gcc -all|make config, rpm -i|configure verifica o ambiente antes.
+Manutenção|Qual comando aplica um arquivo de correção ao código fonte?|patch -p1 < correcao.diff|diff -p1 correcao.diff|apply correcao.diff|make patch correcao.diff|diff gera; patch aplica.
+Manutenção|Qual opção do rsync simula sem alterar nada?|--dry-run|--delete|--check-only-all|--no-write|Também pode ser -n.
+Manutenção|Qual arquivo exibe uma mensagem após o login?|/etc/motd|/etc/issue.net|/etc/banner.d|/etc/nologin|issue aparece antes do login local.
+DNS|Qual é o principal arquivo de configuração do BIND?|named.conf|bind.ini|dns.conf|zones.db|O daemon se chama named.
+DNS|Qual registro DNS aponta um nome para um endereço IPv4?|A|AAAA|CNAME|PTR|AAAA é IPv6; PTR é reverso.
+DNS|Qual registro DNS define o servidor de e-mail do domínio?|MX|NS|SOA|TXT|MX tem prioridade numérica.
+DNS|Qual comando valida um arquivo de zona do BIND?|named-checkzone|named-checkconf -z apenas do conf|dig --check|rndc verify|named-checkzone zona arquivo.
+DNS|O que o DNSSEC acrescenta?|Autenticidade e integridade das respostas|Criptografia do tráfego DNS|Cache maior|Balanceamento de carga|DNSSEC assina; não cifra.
+Web|Qual diretiva do Apache define a pasta dos arquivos do site?|DocumentRoot|ServerRoot|DirectoryIndex|WebRoot|ServerRoot é a base da instalação.
+Web|Como testar a sintaxe da configuração do Apache?|apachectl configtest|apache2 --lint|httpd -l|apachectl check-syntax-only|Ou apachectl -t.
+Web|No Nginx, qual diretiva encaminha requisições a outro servidor HTTP?|proxy_pass|forward_to|upstream_send|redirect_backend|Usada em proxy reverso.
+Web|Qual porta padrão do HTTPS?|443|80|8443|22|8443 é apenas convenção alternativa.
+Arquivos em rede|Qual arquivo define as exportações NFS no servidor?|/etc/exports|/etc/nfs.share|/etc/fstab|/etc/auto.master|Aplique com exportfs -ra.
+Arquivos em rede|Qual comando valida o smb.conf?|testparm|smbcheck|samba -t all|smbstatus -v|testparm analisa a configuração do Samba.
+Clientes de rede|Qual protocolo entrega endereço IP automaticamente?|DHCP|DNS|ARP|ICMP|O ISC DHCP usa dhcpd.conf.
+Clientes de rede|O que o PAM controla?|Módulos de autenticação dos programas|Partições do disco|Filas de e-mail|Tabelas de rotas|Configurado em /etc/pam.d/.
+Clientes de rede|Qual comando consulta entradas em um diretório LDAP?|ldapsearch|ldapadd|slapcat -q remoto|ldapwhoami -list|ldapsearch usa filtros.
+E-mail|Qual é o arquivo principal de configuração do Postfix?|main.cf|sendmail.cf|postfix.ini|mail.conf|master.cf define os serviços.
+E-mail|Depois de editar /etc/aliases, qual comando executar?|newaliases|postalias -r all|mailq|aliases-reload|Reconstrói o banco de aliases.
+Segurança|Qual comando do iptables lista as regras com números de porta?|iptables -L -n -v|iptables -S -F|iptables -X|iptables -Z -list|-F apaga regras; cuidado.
+Segurança|No netfilter, qual chain filtra pacotes destinados à própria máquina?|INPUT|FORWARD|OUTPUT|PREROUTING|FORWARD trata o tráfego que atravessa.
+Segurança|Qual opção do sshd_config impede o login direto do root?|PermitRootLogin no|DenyRoot yes|RootLogin off|AllowRoot false|Depois recarregue o serviço.
+Segurança|Qual ferramenta bloqueia IPs após várias falhas de autenticação lendo logs?|fail2ban|tripwire|logrotate|auditd only|fail2ban cria regras de bloqueio temporárias.
+Segurança|Qual ferramenta cria uma VPN baseada em TLS?|OpenVPN|Samba|Postfix|OpenLDAP|WireGuard e IPsec são outras opções de VPN.
+Diagnóstico|Qual comando lista arquivos abertos e quem os usa?|lsof|lsblk|stat -a|fuser --list-all-files|lsof também mostra sockets.
+Diagnóstico|Qual ferramenta mostra as chamadas de sistema de um processo?|strace|ltrace|ptrace-view|gprof|ltrace mostra chamadas de biblioteca.
+Diagnóstico|Um disco mostra espaço livre, mas não cria arquivos. O que verificar?|Inodes com df -i|A velocidade da rede|O nome do host|A versão do bash|Os inodes podem ter se esgotado.

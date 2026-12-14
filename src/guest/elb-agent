@@ -1,0 +1,9 @@
+#!/bin/bash
+# canal de controle (ttyS1): "ID comando" -> "@@ID:codigo"
+stty raw -echo 2>/dev/null
+echo "@@READY:0"
+while IFS= read -r line; do
+  id=${line%% *}; cmd=${line#* }
+  timeout 8 bash -c "$cmd" </dev/null >/dev/null 2>&1
+  echo "@@$id:$?"
+done

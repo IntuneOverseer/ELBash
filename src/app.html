@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ELBash v0.2.7 · laboratório Linux</title>
+<style>
+/*XTERMCSS*/
+:root{--bg:#07070f;--panel:#10101fe6;--line:#2a2a55;--tx:#e8e9ff;--mut:#9ca0c8;--a:#00eaff;--b:#ff2bd6;--ok:#3dff9a;--bad:#ff5c6c;--term:#05050c;--f:system-ui,Segoe UI,Roboto,sans-serif}
+[data-t=matrix]{--bg:#000;--panel:#001204d9;--line:#0c5a20;--tx:#c9ffd4;--mut:#6fcf85;--a:#00ff55;--b:#9dffb4;--ok:#00ff55;--bad:#ff6b6b;--term:#000a02e6;--f:ui-monospace,Consolas,monospace}
+[data-t=anime]{--bg:#eef6ff;--panel:#fffffff0;--line:#bcd6f5;--tx:#1f2a4d;--mut:#57648c;--a:#1668c9;--b:#d4337f;--ok:#0f7a45;--bad:#c0263a;--term:#fff}
+[data-t=ermo]{--bg:#0b0f08;--panel:#111a0bee;--line:#4d6b22;--tx:#d8ffa0;--mut:#9fc466;--a:#aaff33;--b:#ffd24a;--ok:#aaff33;--bad:#ff8a5c;--term:#061003;--f:ui-monospace,Consolas,monospace}
+[data-t=retro]{--bg:#160a2b;--panel:#24104aeb;--line:#6b3a8f;--tx:#fff1e0;--mut:#d3b4e0;--a:#ffb13b;--b:#ff4f81;--ok:#62f0c0;--bad:#ff7070;--term:#10061f}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:15px/1.5 var(--f);display:flex;overflow:hidden}
+#fx{position:fixed;inset:0;z-index:0;pointer-events:none}
+nav{z-index:1;width:215px;flex:none;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:12px 8px;gap:3px;overflow:auto}
+.logo{font:800 26px var(--f);letter-spacing:1px;color:var(--a);text-shadow:0 0 14px var(--a);padding:0 8px}
+[data-t=anime] .logo{text-shadow:none}
+.sub{color:var(--mut);font-size:12px;padding:0 8px 10px}
+svg.i{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+nav svg.i{color:var(--a)}[data-t=matrix] nav svg.i,[data-t=ermo] nav svg.i{filter:drop-shadow(0 0 4px var(--a))}
+#lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}#lang button{border:0;border-radius:0;padding:7px 11px;font-weight:700;font-size:13px}#lang button.on{background:var(--a);color:var(--bg)}
+#lang.float{position:fixed;right:20px;top:14px;z-index:8}[data-t=ermo] #lang.float{right:150px}
+#sug{border-left:4px solid var(--b)}#sug[hidden]{display:none}#sug .cmd{font:600 15px ui-monospace,Consolas,monospace;border-color:var(--a);background:color-mix(in srgb,var(--a) 12%,transparent);max-width:100%;overflow-wrap:anywhere;text-align:left}
+.cl{width:100%;max-width:980px}.cl td code{font-weight:700;overflow-wrap:anywhere}.cl td:last-child{width:1%;white-space:nowrap}.tag{font-size:11px;border:1px solid var(--line);border-radius:20px;padding:1px 7px;color:var(--mut);white-space:nowrap}
+button{font:inherit;color:var(--tx);background:transparent;border:1px solid var(--line);border-radius:8px;padding:7px 12px;cursor:pointer}
+button:hover{border-color:var(--a)}button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+nav button{border-color:transparent;text-align:left;display:flex;gap:10px;align-items:center}
+nav button.on{border-color:var(--a);background:color-mix(in srgb,var(--a) 14%,transparent)}
+.me{margin-top:auto;border-top:1px solid var(--line);padding:10px 8px 0;font-size:13px}
+.bar{height:7px;background:var(--line);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a),var(--b))}
+main{z-index:1;flex:1;min-width:0;height:100%;position:relative}
+section{position:absolute;inset:0;padding:16px 20px;overflow:auto;display:none}section.on{display:block}
+#s-term.on{display:flex;flex-direction:column;gap:8px}
+h1{font-size:21px;margin:0 0 4px;color:var(--a)}h2{font-size:16px;margin:18px 0 8px;color:var(--b)}
+p{margin:4px 0 10px}.mut{color:var(--mut)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+a{color:var(--a)}
+#termbox{flex:1;min-height:200px;background:var(--term);border:1px solid var(--line);border-radius:12px;padding:8px;position:relative;box-shadow:0 0 24px color-mix(in srgb,var(--a) 22%,transparent)}
+#term{height:100%;overflow:hidden}
+/*UFONT*/
+#winbar{display:none}
+/* temas inspirados no Ubuntu */
+[data-t=berinjela]{--bg:#220817;--panel:#3a1230eb;--line:#6b3a5c;--tx:#fbf3f7;--mut:#d3b8c9;--a:#ff8552;--b:#ffb08c;--ok:#8ae234;--bad:#ff7b72;--term:#300a24;--f:Ubuntu,system-ui,sans-serif}
+[data-t=laranja]{--bg:#f6f4f2;--panel:#fffffff5;--line:#dcd3cf;--tx:#24141d;--mut:#63525c;--a:#b23c0c;--b:#772953;--ok:#1d6b2f;--bad:#b3261e;--term:#300a24;--f:Ubuntu,system-ui,sans-serif}
+.uwin .logo{text-shadow:none}
+.uwin nav button{border-radius:10px}
+.uwin nav button.on{border-color:transparent;box-shadow:inset 4px 0 0 #e95420;background:color-mix(in srgb,#e95420 18%,transparent)}
+.uwin #termbox{padding:0;display:flex;flex-direction:column;overflow:hidden;border-radius:12px;box-shadow:0 12px 34px #0006}
+.uwin #winbar{display:flex;align-items:center;justify-content:center;position:relative;flex:none;height:34px;background:#2b2b2b;color:#f2f2f2;font:700 14px Ubuntu,system-ui,sans-serif;border-bottom:1px solid #000}
+.uwin #wtitle{max-width:calc(100% - 190px);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.uwin .wc{position:absolute;right:10px;display:flex;gap:8px}
+.uwin .wc i{width:18px;height:18px;border-radius:50%;background:#4a4a4a;position:relative}
+.uwin .wc i::before,.uwin .wc i::after{content:"";position:absolute;left:5px;right:5px;top:8px;height:2px;background:#eee}
+.uwin .wc i::after{display:none}
+.uwin .wc i:nth-child(2)::before{top:5px;bottom:5px;height:auto;background:none;border:1.5px solid #eee}
+.uwin .wc i.x{background:#e95420}.uwin .wc i.x::before{transform:rotate(45deg)}.uwin .wc i.x::after{display:block;transform:rotate(-45deg)}
+.uwin #term{flex:1;min-height:0;height:auto;margin:6px 8px}
+@media(max-width:700px){.uwin #wtitle{max-width:calc(100% - 90px);margin-right:80px}}
+#boot{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--term);border-radius:12px;z-index:5;padding:20px}
+#tip{border-left:4px solid var(--b)}#tip[hidden],#mbar[hidden]{display:none}
+#mbar{border-left:4px solid var(--a)}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}
+select,input{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 9px}
+.ans{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.opt.ok,.opt.bad,.ans.ok,.ans.bad,.verdict{opacity:1!important}
+.opt.ok,.ans.ok,.verdict.ok{border:2px solid #25a35a!important}
+.opt.bad,.ans.bad,.verdict.bad{border:2px solid #dc4c46!important}
+.opt.ok,.opt.bad{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:10px 0}
+.ans,.verdict{border-radius:10px;padding:10px 12px;margin:10px 0}
+.mark{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13px;background:#fff;color:#14733c;border:1px solid #25a35a;border-radius:6px;padding:1px 8px;white-space:nowrap;text-shadow:none!important}
+.bad>.mark{color:#b3302b;border-color:#dc4c46}.mark svg.i{width:14px;height:14px;margin:0}
+.warn{border:2px solid #dc4c46;border-radius:10px;padding:10px 12px;max-width:760px}
+.sw{display:flex;gap:10px;align-items:flex-start;margin:0 0 12px;max-width:760px;cursor:pointer}.sw input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:#25a35a}
+.tips{margin:4px 0 12px;padding-left:20px}.tips li{margin:4px 0}
+@media(max-width:700px){section h1{padding-right:96px}}
+.exh{margin:12px 0 6px;font-size:13px}.exl{display:flex;flex-wrap:wrap;gap:6px}
+button.exc{font-size:13px;padding:6px 10px}button.exc.pass{border:2px solid #25a35a}button.exc.fail{border:2px solid #dc4c46}
+button.exc svg.i{width:14px;height:14px}
+button.exc:disabled,nav button:disabled{opacity:.4;cursor:not-allowed}
+.done{border-color:var(--ok)}
+.tro{text-align:center;opacity:.45}.tro.got{opacity:1;border-color:var(--b)}.tro svg.i{display:block;width:34px;height:34px;margin:0 auto 4px;color:var(--a)}
+button svg.i{width:15px;height:15px;display:inline-block;vertical-align:-2px;margin-right:6px}nav button svg.i{width:19px;height:19px;margin:0;vertical-align:0}input[type=checkbox]{accent-color:var(--a)}
+#toast:not(.on){visibility:hidden}
+a svg.i{width:14px;height:14px;display:inline-block;vertical-align:-2px}
+#toast svg.i,.card>b>svg.i,.lab svg.i{display:inline-block;vertical-align:-4px;margin-right:6px}
+table{border-collapse:collapse;width:100%;max-width:620px}td,th{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left}
+#toast{position:fixed;right:18px;bottom:18px;z-index:20;background:var(--panel);border:2px solid var(--b);border-radius:12px;padding:10px 16px;transform:translateY(160%);transition:transform .3s;max-width:320px}
+#toast.on{transform:none}
+/* Ermo: aparelho de pulso e andarilho */
+#walker{display:none}
+[data-t=ermo] #walker{display:block;position:fixed;right:14px;top:8px;z-index:6;pointer-events:none}
+[data-t=ermo] #termbox{border:8px ridge #5b6b3a;border-radius:22px}
+[data-t=ermo] #s-term{padding-top:92px}[data-t=ermo] #s-term h1{margin-top:0}
+[data-t=ermo] #termbox::after,[data-t=matrix] #termbox::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;background:repeating-linear-gradient(0deg,transparent 0 2px,#0004 2px 3px)}
+[data-t=matrix] main *{text-shadow:0 0 6px #00ff5577}
+[data-t=retro] h1{font-style:italic;text-shadow:3px 0 0 var(--b)}
+@media(max-width:760px){nav{width:62px}nav span,.sub,.me{display:none}.logo{font-size:13px;letter-spacing:0;padding:0;text-align:center}section{padding:10px}}
+.subm{display:none}@media(max-width:760px){.subm{display:block;font-size:10px;color:var(--mut);text-align:center;padding:0 0 8px}}
+.lic{margin-top:18px;max-width:760px}.lic pre{white-space:pre-wrap;font-size:12px;max-height:320px;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:10px}.lic summary{cursor:pointer;margin:8px 0}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;border:1px solid var(--line);border-radius:12px;padding:4px;margin:0 0 12px}
+.seg button{display:flex;flex-direction:column;align-items:center;border-color:transparent;padding:5px 18px}.seg small{font-size:11px;opacity:.8}
+.seg button.on,.qty.on{background:var(--a);border-color:var(--a);color:var(--bg)}
+.setup{margin-top:14px;max-width:760px}.qty{min-width:64px;font-weight:700}
+.chal{display:grid;grid-template-columns:minmax(0,760px) minmax(230px,440px);gap:20px;align-items:start}
+.chal #qbox{margin:0}.opt.sel{border:2px solid var(--a)!important}
+.rev{margin-top:10px}
+.score{position:sticky;top:8px;text-align:center;padding:22px 16px}
+.big{font-size:clamp(48px,6vw,104px);font-weight:800;line-height:1.1;color:var(--a);font-variant-numeric:tabular-nums}.big small{font-size:.38em;opacity:.75}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin:8px 0 12px}.bar i{display:block;height:100%;background:var(--a)}
+.ring{--c:var(--bad);width:min(300px,100%);aspect-ratio:1;margin:12px auto;border-radius:50%;display:grid;place-items:center;background:radial-gradient(closest-side,var(--panel) 83%,transparent 85%),conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0)}
+.win .ring{--c:var(--ok)}.win .big{color:var(--ok)}.low .big{color:var(--bad)}.ring .big{font-size:clamp(56px,6vw,96px)}
+.hit{font-size:20px}.hit b{font-size:28px}
+.score.pop{animation:pop .5s ease-out}@keyframes pop{from{transform:scale(.85);opacity:0}}
+.conf span{position:fixed;top:-20px;width:9px;height:15px;z-index:60;pointer-events:none;animation:fall linear both}@keyframes fall{to{transform:translateY(108vh) rotate(720deg)}}
+@media(max-width:700px){.seg{margin-top:16px}}
+@media(max-width:1100px){.chal{grid-template-columns:minmax(0,1fr)}.score{order:-1;position:static;padding:12px}.ring{width:200px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body data-t="neon">
+<canvas id="fx" aria-hidden="true"></canvas>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-term" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></symbol><symbol id="i-miss" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></symbol><symbol id="i-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-1 .7-1.5 1.2-1.5 2.3M12 17h.01"/></symbol><symbol id="i-exam" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M12 2v3"/></symbol><symbol id="i-cmds" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 5l2 1-2 1M3 11l2 1-2 1M3 17l2 1-2 1"/></symbol><symbol id="i-dist" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5"/></symbol><symbol id="i-lib" viewBox="0 0 24 24"><path d="M12 6c-2-1.6-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5c-3-.5-6-.1-8 1.5zM12 6v14"/></symbol><symbol id="i-rank" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 01-10 0zM7 6H4v1a3 3 0 003 3M17 6h3v1a3 3 0 01-3 3M12 14v4M8 21h8M9 18h6"/></symbol><symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 000 18z" fill="currentColor"/></symbol><symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v9M6.5 7a8 8 0 1011 0"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></symbol><symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c-1 1-2 5-2 5s4-1 5-2M9 14l-3-2c3-6 8-9 15-9 0 7-3 12-9 15l-2-3z"/><circle cx="15" cy="9" r="1.6"/></symbol><symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 18h18M3 7l4 6 5-8 5 8 4-6-2 11H5z"/></symbol><symbol id="i-books" viewBox="0 0 24 24"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16 5l3.5-1 3 15-3.5 1z"/></symbol><symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 3c1 4 6 5 6 11a6 6 0 01-12 0c0-3 2-4 2-6 2 1 2 3 2 3 2-2 2-5 2-8z"/></symbol><symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11.5V16c3 3 9 3 12 0v-4.5M22 9v6"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 11c.6.5 1 1.200 1 2h5c0-.8.4-1.5 1-2A6 6 0 0012 3z"/></symbol><symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol><symbol id="i-reboot" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2 6M20 4v7h-7"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol><symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></symbol><symbol id="i-ok" viewBox="0 0 24 24"><path d="M4 13l5 5L20 6"/></symbol><symbol id="i-no" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol></svg>
+<nav aria-label="Menu">
+  <div class="logo">ELBash</div><div class="sub" id="sub"></div><div class="subm" id="subm"></div>
+  <button data-v="term" class=on><svg class="i" aria-hidden="true"><use href="#i-term"/></svg><span></span></button>
+  <button data-v="miss"><svg class="i" aria-hidden="true"><use href="#i-miss"/></svg><span></span></button>
+  <button data-v="quiz"><svg class="i" aria-hidden="true"><use href="#i-quiz"/></svg><span></span></button>
+  <button data-v="exam"><svg class="i" aria-hidden="true"><use href="#i-exam"/></svg><span></span></button>
+  <button data-v="cmds"><svg class="i" aria-hidden="true"><use href="#i-cmds"/></svg><span></span></button>
+  <button data-v="dist"><svg class="i" aria-hidden="true"><use href="#i-dist"/></svg><span></span></button>
+  <button data-v="lib"><svg class="i" aria-hidden="true"><use href="#i-lib"/></svg><span></span></button>
+  <button data-v="rank"><svg class="i" aria-hidden="true"><use href="#i-rank"/></svg><span></span></button>
+  <button data-v="theme"><svg class="i" aria-hidden="true"><use href="#i-theme"/></svg><span></span></button>
+  <div class="me"><b id="pname"></b><div id="plevel" class="mut"></div><div class="bar"><i id="pbar"></i></div><div id="ppts" class="mut"></div></div>
+</nav>
+<main>
+  <section id="s-term" class="on">
+    <div class="row"><h1 style="margin:0">Terminal</h1><span class="mut" id="tsub"></span>
+      <span style="margin-left:auto" class="row" id="tbtns"><span id="lang" role="group" aria-label="Idioma / Language"><button data-lg="pt">PT</button><button data-lg="en">EN</button></span><button id="b-help"></button><button id="b-reboot"></button></span></div>
+    <div id="mbar" class="card" hidden></div>
+    <div id="termbox"><div id="boot"><div><b id="bootmsg"></b><p class="mut" id="bootsub"></p></div></div><div id="winbar" aria-hidden="true"><span id="wtitle">aluno@elbash: ~</span><span class="wc"><i></i><i></i><i class="x"></i></span></div><div id="term"></div></div>
+    <div id="sug" class="card" hidden aria-live="polite"></div>
+  </section>
+  <section id="s-miss"></section>
+  <section id="s-quiz"></section>
+  <section id="s-exam"></section>
+  <section id="s-cmds"></section>
+  <section id="s-dist"></section>
+  <section id="s-lib"></section>
+  <section id="s-rank"></section>
+  <section id="s-theme"></section>
+</main>
+<canvas id="walker" width="120" height="84" aria-hidden="true"></canvas>
+<div id="toast" role="status"></div>
+<!--ASSETS-->
+<script>/*XTERM*/</script>
+<script>/*FIT*/</script>
+<script>/*V86*/</script>
+<script>/*DATA*/</script>
+<script>/*FACTS*/</script>
+<script>/*GEN*/</script>
+<script>/*I18N*/</script>
+<script>/*CHEATS*/</script>
+<script>/*APP*/</script>
+</body>
+</html>

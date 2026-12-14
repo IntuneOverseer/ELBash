@@ -1,0 +1,176 @@
+#1
+System|Who started developing the Linux kernel in 1991?|Linus Torvalds|Richard Stallman|Ken Thompson|Andrew Tanenbaum|Linus Torvalds released the kernel in 1991. Stallman started the GNU project.
+System|What does the GNU project provide to a typical Linux system?|Tools such as the shell, compiler and utilities|The Linux kernel|The motherboard firmware|Only the graphical interface|GNU provides bash, coreutils, gcc and others; the kernel is Linux.
+System|Which license covers the Linux kernel?|GPL version 2|MIT|3-clause BSD|Apache 2.0|The kernel is distributed under GPLv2.
+System|Which distribution uses .deb packages?|Debian|Fedora|openSUSE|Arch Linux|Debian and derivatives use .deb; Fedora and openSUSE use .rpm.
+System|Which distribution is derived from Debian?|Ubuntu|Fedora|Gentoo|Slackware|Ubuntu is based on Debian.
+System|What does LTS mean in a distribution?|A release with long-term support|A testing release|A system without a GUI|A server license|LTS (Long Term Support) receives fixes for several years.
+Shell|Which symbol stands for the user's home directory?|~|/|..|$|~ expands to the home directory.
+Shell|What does the pwd command show?|The current directory|The user's password|Running processes|The computer name|pwd = print working directory.
+Shell|Which ls option shows hidden files?|-a|-l|-h|-r|-a also shows names starting with a dot.
+Shell|How is a file marked as hidden in Linux?|Its name starts with a dot|It has the H attribute|It is in /hidden|It has mode 000|Names starting with a dot are not shown by a plain ls.
+Shell|What does cd .. do?|Goes up one directory|Goes to the root|Returns to the previous directory|Goes to home|.. is the parent directory. For the previous one use cd -.
+Shell|What does cd with no arguments do?|Goes to the home directory|Goes to the root|Never does anything|Goes up one level|A bare cd takes you to $HOME.
+Shell|Which variable holds the directories where the shell looks for commands?|PATH|HOME|SHELL|CDPATH|PATH is a colon-separated list of directories.
+Shell|How do you print the value of the HOME variable?|echo $HOME|print HOME|cat HOME|echo HOME|Without $ echo just prints the word HOME.
+Shell|Which operator feeds one command's output into another?|The pipe (vertical bar)|>|>>|&|The pipe connects one stdout to the next stdin.
+Shell|What does the > redirection operator do?|Writes output to the file, overwriting it|Appends to the file|Reads the file as input|Runs in the background|> overwrites; >> appends.
+Shell|How do you append a line to a file without erasing it?|echo text >> f|echo text > f|echo text < f|cat f > text|>> appends.
+Shell|Which shortcut interrupts the running command?|Ctrl+C|Ctrl+Z|Ctrl+D|Ctrl+L|Ctrl+C sends SIGINT. Ctrl+Z only suspends.
+Shell|Which key completes file and command names in bash?|Tab|Esc|F1|Insert|Tab performs autocompletion.
+Shell|What does the history command show?|Previously typed commands|The kernel log|System logins|File changes|history lists the shell history.
+Help|Which command opens another command's manual?|man|help-me|doc|manual|man ls opens the manual page for ls.
+Help|Inside man, which key quits?|q|x|Esc|Ctrl+S|man uses a pager; q quits.
+Help|Which option usually prints a short usage summary?|--help|--info-all|--man|--usage-full|Most GNU commands accept --help.
+Help|Which command searches manual page descriptions?|apropos|whereis|locate|which|apropos is the same as man -k.
+Files|Which command creates a directory?|mkdir|mkfile|newdir|md5sum|mkdir creates directories.
+Files|Which mkdir option creates the whole tree of parent directories?|-p|-r|-a|-f|mkdir -p a/b/c creates any missing parents.
+Files|Which command creates an empty file or updates its timestamp?|touch|new|cat -n|blank|touch updates the time and creates the file if missing.
+Files|Which command moves or renames files?|mv|cp|rn|ln|mv both moves and renames.
+Files|What is needed to copy a directory with cp?|The -r option|Only the -d option|Using mv|Nothing, cp always copies|cp -r copies recursively.
+Files|Which command removes an empty directory?|rmdir|rm with no options|deldir|erase|rmdir only removes empty directories.
+Files|Which wildcard stands for exactly one character?|?|*|+|#|? matches one character; * matches any number.
+Files|The pattern *.log matches:|Names ending in .log|Only the file literally named *.log|Names starting with log|All hidden files|* replaces any sequence.
+Files|Which directory normally holds system configuration files?|/etc|/var|/tmp|/usr|/etc gathers configuration.
+Files|Where are system logs normally kept?|/var/log|/etc/log|/home/log|/boot|Variable data lives in /var.
+Files|What is the root user's home directory?|/root|/home/root|/|/usr/root|root has its own home in /root.
+Files|Which directory holds the kernel and boot files?|/boot|/dev|/opt|/srv|/boot keeps the kernel, initramfs and boot loader.
+Files|What is in /dev?|Files that represent devices|Programs under development|Documentation|User data|/dev exposes devices as files.
+Text|Which command shows the first 10 lines of a file?|head|tail|first|top|head shows the start; tail the end.
+Text|Which command follows the end of a log in real time?|tail -f|head -f|cat -w|less -t|tail -f follows the file as it grows.
+Text|Which command searches for text inside files?|grep|find|locate|which|grep filters lines; find looks for files.
+Text|Which grep option ignores case?|-i|-v|-c|-n|-i = ignore case.
+Text|Which command counts the lines in a file?|wc -l|count|ls -l|sum -l|wc -l counts lines.
+Text|Which command sorts lines of text?|sort|order|arrange|uniq|sort orders; uniq drops adjacent duplicates.
+Text|Which simple text editor shows its shortcuts at the bottom of the screen?|nano|vi|sed|awk|nano shows shortcuts such as ^O and ^X.
+Text|In vi, how do you save and quit?|:wq|:q!|Ctrl+S|:x!q|:wq writes and quits; :q! quits without saving.
+Users|Which command shows the current user name?|whoami|who am|user|me|whoami prints the effective user.
+Users|Which UID belongs to root?|0|1|100|1000|UID 0 is the superuser.
+Users|Which file holds the local user accounts?|/etc/passwd|/etc/users|/etc/accounts|/var/passwd|Hashed passwords are in /etc/shadow.
+Users|Where are hashed passwords stored?|/etc/shadow|/etc/passwd|/etc/group|/etc/secret|shadow is readable only by privileged users.
+Users|Which command runs a single command as superuser?|sudo|root|admin|runas|sudo grants privilege according to /etc/sudoers.
+Permissions|In -rw-r-----, what can the group do?|Read only|Read and write|Execute|Nothing|The three blocks are owner, group and others.
+Permissions|Which octal value equals rwx?|7|5|6|4|r=4, w=2, x=1.
+Permissions|What does chmod +x script.sh do?|Makes the file executable|Changes the owner|Encrypts the file|Removes read access|+x adds execute permission.
+Permissions|Which command changes a file's owner?|chown|chmod|only chgrp|owner|chown changes owner (and group, with owner:group).
+Processes|Which command lists running processes?|ps|ls|jobs -all-system|proc|ps aux shows all processes.
+Processes|Which command shows processes in real time?|top|ps -once|watch -p|free|top refreshes continuously.
+Processes|What does signal 9 (SIGKILL) do?|Ends the process with no chance to handle it|Pauses the process|Reloads the configuration|Ends it with guaranteed cleanup|SIGKILL cannot be caught or ignored.
+Processes|How do you run a command in the background?|Add & at the end|Add ; at the end|Put bg before it|Press Ctrl+C|& frees the terminal.
+Networking|Which modern command shows interface IP addresses?|ip a|ipconfig|netcfg|show ip|ip address replaces ifconfig.
+Networking|Which command tests connectivity to another host using ICMP?|ping|trace|connect|ssh|ping sends echo requests.
+Networking|What is the IPv4 loopback address?|127.0.0.1|192.168.0.1|10.0.0.1|0.0.0.0|127.0.0.1 points to the machine itself.
+Networking|Which service translates names into IP addresses?|DNS|DHCP|NTP|SMTP|DHCP hands out addresses; DNS resolves names.
+Archiving|Which command bundles several files into one?|tar|gzip|zip -d|cat -a|tar archives; gzip compresses a stream or file.
+Archiving|Which tar option creates a new archive?|-c|-x|-t|-r|c = create, x = extract, t = list.
+Archiving|Which tar option uses gzip compression?|-z|-j|-J|-g|-z gzip, -j bzip2, -J xz.
+Scripts|What does the first line #!/bin/bash indicate?|Which interpreter runs the script|A comment with no effect|The script name|The Linux version|It is the shebang.
+Scripts|Inside a script, what is $1?|The first argument|The script name|The exit code|The number of arguments|$0 is the name, $# the count, $? the exit code.
+Scripts|Which exit code means success?|0|1|-1|255|Zero is success; other values mean failure.
+#2
+Architecture|Which command lists PCI devices?|lspci|lsusb|lsmod|lsblk|lspci lists the PCI bus.
+Architecture|Which command loads a module and its dependencies?|modprobe|insmod|lsmod|modinfo|insmod does not resolve dependencies.
+Architecture|Which virtual directory exposes process and kernel information?|/proc|only /sys/block|/var/run|/opt|/proc is a virtual file system.
+Architecture|Which command shows the kernel buffer messages?|dmesg|lastlog|klog-view|bootctl|dmesg prints the ring buffer.
+Boot|In systemd, which target equals multi-user mode without a GUI?|multi-user.target|graphical.target|rescue.target|default.target|It matches the old runlevel 3.
+Boot|How do you check the default systemd target?|systemctl get-default|systemctl default|runlevel --target|systemctl show-target|get-default reads it, set-default changes it.
+Boot|Which main file do you edit to configure GRUB 2 before regenerating the menu?|/etc/default/grub|/boot/grub/menu.lst|/etc/grub.conf.d/menu|/etc/lilo.conf|Then run update-grub or grub-mkconfig.
+Installation|Which partition is used as virtual memory on disk?|swap|tmp|boot|efi|swap extends memory when needed.
+Installation|Which file system is used on the EFI system partition?|FAT|ext4|XFS|NTFS|The UEFI specification uses FAT.
+Installation|In LVM, what is the correct order?|PV, VG, LV|LV, VG, PV|VG, PV, LV|PV, LV, VG|Physical volume, volume group, logical volume.
+Libraries|Which command shows the shared libraries used by a binary?|ldd|ldconfig -u|libinfo|nm -so|ldd lists dynamic dependencies.
+Libraries|Which command updates the library cache?|ldconfig|ldd|ld.so -u|libtool|ldconfig reads /etc/ld.so.conf.
+Packages|Which command installs a local .deb file?|dpkg -i package.deb|apt-cache add package.deb|rpm -i package.deb|dpkg -L package.deb|dpkg -i installs without fetching dependencies.
+Packages|Which command lists the files installed by a Debian package?|dpkg -L package|dpkg -S package|dpkg -l package|apt show package|-L lists files; -S finds the owning package.
+Packages|Which command finds the RPM package that owns a file?|rpm -qf /path|rpm -ql /path|rpm -qi /path|rpm -V /path|-qf = query file.
+Packages|What does apt update do?|Refreshes the list of available packages|Upgrades all installed programs|Removes orphaned packages|Updates only the kernel|Programs are upgraded by apt upgrade.
+Packages|Which file lists the APT repositories?|/etc/apt/sources.list|/etc/apt/repos.conf|/etc/yum.repos.d|/var/apt/list|There is also the sources.list.d directory.
+Commands|What does 2>&1 do?|Sends stderr to the same place as stdout|Sends stdout to a file named 1|Runs two commands|Discards errors|Descriptor 2 now points where 1 points.
+Commands|Where do you redirect to throw output away?|/dev/null|/dev/zero|/tmp/null|/dev/random|/dev/null discards everything it receives.
+Commands|Which command writes to a file and also shows on screen?|tee|cat -t|split|dup|tee duplicates the stream.
+Commands|Which command turns standard input into another command's arguments?|xargs|tee|args|exec-in|Often used with find.
+Text|Which sed command replaces every occurrence of a with b on each line?|sed 's/a/b/g' f|sed 's/a/b/' f|sed 'r/a/b/' f|sed -d 'a/b' f|The g flag replaces all occurrences on the line.
+Text|Which command prints the first field of /etc/passwd?|cut -d: -f1 /etc/passwd|cut -f: -d1 /etc/passwd|awk -f1 /etc/passwd|sort -k1 /etc/passwd|-d sets the delimiter and -f the field.
+Text|What does uniq -c do?|Counts repetitions of adjacent lines|Counts characters|Sorts and counts everything|Compares two files|That is why it usually follows sort.
+Text|In the regular expression ^root, the ^ means:|Start of line|End of line|Negation of the word|Any character|$ marks the end of line.
+Text|Which character stands for any character in a regular expression?|.|*|?|_|The dot matches any single character.
+Search|Which command finds files larger than 100 MiB in /var?|find /var -type f -size +100M|find /var -size 100M|grep -size 100M /var|locate -s +100M /var|+ means greater than.
+Search|Which command finds files modified less than 1 day ago?|find . -mtime -1|find . -mtime +1|find . -newer 1|ls -mtime 1|-mtime -1: under 24 hours.
+Search|Which command updates the database used by locate?|updatedb|locate -u|mandb|reindex|updatedb builds the database.
+Permissions|With umask 022, new files are usually created with:|644|755|666|622|666 minus 022 gives 644.
+Permissions|What does the SUID bit do on an executable?|Runs with the owner's effective user|Runs as the calling user|Prevents deletion|Hides the file|Example: /usr/bin/passwd.
+Permissions|What is the sticky bit for on a directory like /tmp?|Only the file owner (or root) can delete it|Stops others from reading|Keeps the file in memory after reboot|Forces the directory's group|It stops users deleting other people's files.
+Permissions|What does SGID do on a directory?|New files inherit the directory's group|New files inherit the owner|Blocks new files|Runs the directory as root|Common on team folders.
+File systems|What differs between a symbolic link and a hard link?|The symlink points to a path; the hard link to the same inode|A hard link works across partitions|The symlink uses the same inode|There is no difference|Hard links cannot cross file systems.
+File systems|Which command shows space usage of mounted partitions?|df -h|du -h|free -h|lsblk -s|df = file systems; du = directories.
+File systems|Which file defines the mounts made at boot?|/etc/fstab|/etc/mtab|/proc/mounts|/etc/mounts.conf|fstab is the static table.
+File systems|Which command checks and repairs an ext4 file system?|fsck.ext4 (e2fsck) while unmounted|mkfs.ext4|tune2fs -l|df --repair|Never repair a mounted file system.
+Shell|Which file does a bash login shell read first for all users?|/etc/profile|~/.bashrc|/etc/bash.logout|~/.inputrc|It then looks for ~/.bash_profile, ~/.bash_login or ~/.profile.
+Shell|How do you make a variable visible to child processes?|export VAR=value|set VAR=value|local VAR=value|env -u VAR|export places the variable in the environment.
+Scripts|What does if [ -d "$x" ] test?|Whether x is an existing directory|Whether x is a regular file|Whether x is empty|Whether x was declared|-f tests a regular file; -z an empty string.
+Scripts|In a script, what is $?|The exit code of the last command|The shell PID|The number of arguments|The last argument|$$ is the PID and $# the count.
+Administration|Which command creates a user with a home directory?|useradd -m name|useradd -r name|usermod -c name|userdir name|-m creates the home.
+Administration|How do you add a user to a supplementary group without removing the others?|usermod -aG group user|usermod -G group user|useradd -g group user|groupadd user group|Without -a the supplementary groups are replaced.
+Administration|In a crontab, 30 2 * * 0 means:|Sunday at 02:30|Every 30th at 02:00|Every 30 minutes on Sundays|The 2nd of each month at 00:30|Order: minute, hour, day, month, weekday.
+Administration|Which command edits the user's crontab?|crontab -e|cron -edit|crontab -l|at -e|-l lists, -e edits, -r removes.
+Administration|Which variable sets the language and overrides the other locale ones?|LC_ALL|LANG|LC_CTYPE|LANGUAGE_ALL|LC_ALL has priority.
+Services|Which service synchronizes the clock over the network?|NTP|SMTP|SNMP|LDAP|chrony and ntpd implement NTP.
+Services|How do you enable a service to start at boot with systemd?|systemctl enable name|systemctl start name|systemctl reload name|service name on-boot|start runs it now; enable configures boot.
+Services|How do you read a systemd unit's logs?|journalctl -u name|dmesg -u name|systemctl log name|tail -u name|-u filters by unit.
+Networking|What is the default SSH TCP port?|22|23|80|443|Telnet uses 23; HTTPS, 443.
+Networking|How many usable host addresses are in a /24 network?|254|256|255|252|Network and broadcast are excluded.
+Networking|Which command shows the routes?|ip route|ip link|ip neigh|hostname -r|ip r shows the routing table.
+Networking|Which command shows listening TCP ports?|ss -ltn|ip -ltn|netstat -r|ping -l|l = listening, t = tcp, n = numeric.
+Networking|Which file defines the DNS servers queried?|/etc/resolv.conf|/etc/hosts.allow|/etc/hostname|/etc/networks|It may be managed by other services.
+Security|Which command edits sudoers with syntax checking?|visudo|sudo -e /etc/passwd|sudoedit --raw|vipw|visudo prevents saving an invalid file.
+Security|Where is a user's authorized public key for SSH login?|~/.ssh/authorized_keys|~/.ssh/known_hosts|/etc/ssh/keys|~/.ssh/id_rsa|known_hosts stores server keys.
+#3
+Capacity|Which sysstat command shows per-device I/O statistics?|iostat|vmstat -n only|mpstat|pidstat -r|iostat focuses on CPU and block devices.
+Capacity|In vmstat, constantly high si and so values indicate:|Heavy swap usage|Low CPU usage|Empty disk|Saturated network|si/so = swap in and swap out.
+Capacity|What does the Linux load average represent?|Average tasks running or waiting, including uninterruptible I/O|Exact CPU percentage|Average free memory|Number of logged in users|Read it together with the CPU count.
+Kernel|Which make target opens a text menu to configure the kernel?|make menuconfig|make xconfig|make defconfig|make install|menuconfig uses ncurses.
+Kernel|Where are the running kernel's modules?|/lib/modules/$(uname -r)|/usr/src/modules|/boot/modules.d|/etc/modules/$(uname -r)|There is one directory per version.
+Kernel|Which tool rebuilds the module dependency file?|depmod|modprobe -l|lsmod -d|modinfo -r|depmod writes modules.dep.
+Kernel|Which command changes a kernel parameter at runtime?|sysctl -w|modprobe -w|ulimit -k|echo into /etc/sysctl.conf|To persist, use /etc/sysctl.d/.
+Kernel|Which tool commonly builds the initramfs on Debian systems?|update-initramfs|mkinitcpio|grub-mkimage|depmod -i|Red Hat systems use dracut.
+Startup|Where does an administrator put custom systemd units?|/etc/systemd/system|/usr/lib/systemd/system|/var/lib/systemd|/run/systemd/users|Files in /etc take precedence.
+Startup|After editing a unit, what do you run before restarting the service?|systemctl daemon-reload|systemctl reset|systemctl isolate|systemctl rescan|It makes systemd reread the units.
+Startup|Which command shows the time each unit took at boot?|systemd-analyze blame|systemctl --boot-time|journalctl --time|uptime -p|blame sorts by time.
+Storage|Which tool manages software RAID on Linux?|mdadm|lvm raidctl|raidtab-edit|parted -r|mdadm creates and monitors md arrays.
+Storage|Which RAID level only stripes, with no redundancy?|RAID 0|RAID 1|RAID 5|RAID 6|Losing one disk loses the array.
+Storage|What is the minimum number of disks for RAID 5?|3|2|4|5|It spends the equivalent of one disk on parity.
+Storage|Which file shows the status of md arrays?|/proc/mdstat|/proc/raid|/var/log/md|/sys/raidinfo|It shows sync progress and failed disks.
+Storage|How do you grow a logical volume and its ext4 in one command?|lvextend -r -L +1G /dev/vg/lv|lvcreate -r +1G /dev/vg/lv|vgextend -L +1G /dev/vg/lv|resize2fs +1G vg|-r resizes the file system too.
+Storage|What is an LVM snapshot?|A point-in-time view of the volume using copy-on-write|A full tape backup|A RAID 1 copy|The kernel image|It does not replace a backup.
+Storage|Which tool creates LUKS encrypted volumes?|cryptsetup|gpg-disk|luksctl|mkfs.crypt|cryptsetup luksFormat and luksOpen.
+Advanced networking|Which command-line tool captures packets?|tcpdump|ss -c|ip monitor addr|traceroute|E.g. tcpdump -ni eth0 port 53.
+Advanced networking|What does nmap do?|Scans hosts and ports|Configures routes|Maps disks|Translates addresses|Use it only on authorized networks.
+Advanced networking|How do you enable IPv4 routing?|sysctl -w net.ipv4.ip_forward=1|ip route enable|iptables -P ROUTE ACCEPT|ifconfig forward on|ip_forward controls forwarding.
+Maintenance|What is the classic autotools build sequence?|./configure, make, make install|make install, make, configure|configure, gcc -all|make config, rpm -i|configure checks the environment first.
+Maintenance|Which command applies a fix file to source code?|patch -p1 < fix.diff|diff -p1 fix.diff|apply fix.diff|make patch fix.diff|diff creates; patch applies.
+Maintenance|Which rsync option simulates without changing anything?|--dry-run|--delete|--check-only-all|--no-write|-n also works.
+Maintenance|Which file shows a message after login?|/etc/motd|/etc/issue.net|/etc/banner.d|/etc/nologin|issue appears before a local login.
+DNS|What is BIND's main configuration file?|named.conf|bind.ini|dns.conf|zones.db|The daemon is called named.
+DNS|Which DNS record maps a name to an IPv4 address?|A|AAAA|CNAME|PTR|AAAA is IPv6; PTR is reverse.
+DNS|Which DNS record defines the domain's mail server?|MX|NS|SOA|TXT|MX has a numeric priority.
+DNS|Which command validates a BIND zone file?|named-checkzone|named-checkconf -z on conf only|dig --check|rndc verify|named-checkzone zone file.
+DNS|What does DNSSEC add?|Authenticity and integrity of answers|Encryption of DNS traffic|A larger cache|Load balancing|DNSSEC signs; it does not encrypt.
+Web|Which Apache directive sets the site's file folder?|DocumentRoot|ServerRoot|DirectoryIndex|WebRoot|ServerRoot is the installation base.
+Web|How do you test Apache configuration syntax?|apachectl configtest|apache2 --lint|httpd -l|apachectl check-syntax-only|Or apachectl -t.
+Web|In Nginx, which directive forwards requests to another HTTP server?|proxy_pass|forward_to|upstream_send|redirect_backend|Used for reverse proxying.
+Web|What is the default HTTPS port?|443|80|8443|22|8443 is only an alternative convention.
+Network file sharing|Which file defines NFS exports on the server?|/etc/exports|/etc/nfs.share|/etc/fstab|/etc/auto.master|Apply with exportfs -ra.
+Network file sharing|Which command validates smb.conf?|testparm|smbcheck|samba -t all|smbstatus -v|testparm analyses the Samba configuration.
+Network clients|Which protocol assigns IP addresses automatically?|DHCP|DNS|ARP|ICMP|ISC DHCP uses dhcpd.conf.
+Network clients|What does PAM control?|Program authentication modules|Disk partitions|Mail queues|Routing tables|Configured in /etc/pam.d/.
+Network clients|Which command queries entries in an LDAP directory?|ldapsearch|ldapadd|slapcat -q remote|ldapwhoami -list|ldapsearch uses filters.
+Email|What is Postfix's main configuration file?|main.cf|sendmail.cf|postfix.ini|mail.conf|master.cf defines the services.
+Email|After editing /etc/aliases, which command do you run?|newaliases|postalias -r all|mailq|aliases-reload|It rebuilds the alias database.
+Security|Which iptables command lists rules with port numbers?|iptables -L -n -v|iptables -S -F|iptables -X|iptables -Z -list|-F flushes rules; be careful.
+Security|In netfilter, which chain filters packets addressed to the machine itself?|INPUT|FORWARD|OUTPUT|PREROUTING|FORWARD handles traffic passing through.
+Security|Which sshd_config option blocks direct root login?|PermitRootLogin no|DenyRoot yes|RootLogin off|AllowRoot false|Then reload the service.
+Security|Which tool blocks IPs after repeated authentication failures by reading logs?|fail2ban|tripwire|logrotate|auditd only|fail2ban creates temporary blocking rules.
+Security|Which tool builds a TLS-based VPN?|OpenVPN|Samba|Postfix|OpenLDAP|WireGuard and IPsec are other VPN options.
+Troubleshooting|Which command lists open files and who uses them?|lsof|lsblk|stat -a|fuser --list-all-files|lsof also shows sockets.
+Troubleshooting|Which tool shows a process's system calls?|strace|ltrace|ptrace-view|gprof|ltrace shows library calls.
+Troubleshooting|A disk shows free space but cannot create files. What do you check?|Inodes with df -i|Network speed|Host name|Bash version|Inodes may be exhausted.

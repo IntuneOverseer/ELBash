@@ -1,0 +1,14 @@
+#!/bin/bash
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+mount -t proc proc /proc; mount -t sysfs sys /sys; mount -t devtmpfs dev /dev 2>/dev/null
+mkdir -p /dev/pts /run/lock; mount -t devpts devpts /dev/pts; mount -t tmpfs tmp /tmp; chmod 1777 /tmp
+ln -sf /proc/self/fd /dev/fd; ln -sf /proc/self/fd/0 /dev/stdin; ln -sf /proc/self/fd/1 /dev/stdout; ln -sf /proc/self/fd/2 /dev/stderr
+hostname elbash; ip link set lo up
+if grep -qw elblang=en /proc/cmdline; then echo en > /tmp/elb-lang; echo 'Welcome to ELBash. Type  ajuda  (or help-me) to start.' > /etc/motd; fi
+/usr/sbin/cron
+dmesg -n 1
+/usr/local/sbin/elb-agent </dev/ttyS1 >/dev/ttyS1 2>/dev/null &
+while true; do
+  setsid bash -c 'exec 0<>/dev/ttyS0 1>&0 2>&0; printf "\033c"; exec login -f aluno'
+  sleep 1
+done
