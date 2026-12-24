@@ -7,7 +7,7 @@ const inLab=c=>/^(Tab|Ctrl)/.test(c)||(w=>BUILTIN.has(w)||has(w))(c.replace(/^su
 const data=[];
 CHEATS.forEach(([pt,en,block],i)=>{
   data.push(['C',i+1,pt,en].join('\t'));
-  for(const s of block.trim().split('\n')){const f=s.split('|');if(f.length<3)throw new Error('linha invalida: '+s);const en_=f.pop(),pt_=f.pop();f.splice(0,f.length,f.join('|'),pt_,en_);data.push(['L',i+1,...f,inLab(f[0])?1:0].join('\t'))}
+  for(const s of block.trim().split('\n')){const f=s.split('|');if(f.length<3)throw new Error('linha invalida: '+s);const en_=f.pop(),pt_=f.pop();let cmd=f.join('|');const fl=cmd.match(/^[>^]*/)[0];cmd=cmd.slice(fl.length);data.push(['L',i+1,cmd,pt_,en_,inLab(cmd)&&!fl.includes('^')?1:0].join('\t'))}
 });
 const sh=`#!/bin/bash
 # ELBash: ajuda | ajuda <numero> | ajuda <assunto ou comando>

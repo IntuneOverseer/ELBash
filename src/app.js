@@ -329,8 +329,11 @@ addEventListener('blur',()=>setTimeout(()=>{if(!document.hasFocus())leave()},300
 addEventListener('focus',back_);
 
 /* ---------- comandos essenciais ---------- */
-const HAVE=new Set(window.ELB_HAVE),BUILTIN=new Set(['cd','pwd','history','jobs','kill','umask','comando']);
-const inLab=c=>{if(/^(Tab|Ctrl)/.test(c))return true;const w=c.replace(/^sudo /,'').split(' ')[0];return BUILTIN.has(w)||HAVE.has(w)};
+const HAVE=new Set(window.ELB_HAVE),BUILTIN=new Set(['cd','pwd','history','jobs','kill','umask','comando','export','alias','source','set','trap','read','unset','type','ulimit','wait','for','while','until','if','case']);
+const inLab=c=>{if(/^(Tab|Ctrl)/.test(c))return true;const w=c.replace(/^sudo /,'').split(' ')[0];return BUILTIN.has(w)||HAVE.has(w)||!/^[a-z][a-z0-9._+-]*$/i.test(w)};
+/* linha da lista: [>^]comando|PT|EN  (> = pode executar com um clique; ^ = nao existe no laboratorio) */
+const parseRow=r=>{let fl='';while(r&&'>^'.includes(r[0])){fl+=r[0];r=r.slice(1)}const p=r.split('|'),en=p.pop(),pt=p.pop();return{c:p.join('|'),pt,en,run:fl.includes('>'),out:fl.includes('^')}};
+const ROWS=CHEATS.map(([pt,en,rows])=>({pt,en,rows:rows.split('\n').map(parseRow)}));
 let cq='';
 function vCmds(){
   $('#s-cmds').innerHTML=`<h1>${L('Comandos essenciais','Essential commands')}</h1><p class="mut">${L('Cola rápida por assunto. O botão escreve o comando no terminal; você confere e aperta Enter.','Quick reference by topic. The button types the command into the terminal; check it and press Enter.')}</p><input id="cq" type="search" style="width:100%;max-width:420px" placeholder="${L('Buscar: rede, disco, permissão…','Search: network, disk, permission…')}" aria-label="${L('Buscar comando','Search command')}" value="${esc(cq)}"><div id="clist"></div>`;
@@ -338,11 +341,52 @@ function vCmds(){
 }
 function drawCmds(){
   const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''),f=norm(cq.trim());
-  const all=CHEATS.map(([pt,en,rows])=>[L(pt,en),rows.split('\n').map(r=>{const p=r.split('|');if(p.length>3){const en_=p.pop(),pt_=p.pop();return[p.join('|'),pt_,en_]}return p})]);
+  const all=ROWS.map(g=>[L(g.pt,g.en),g.rows.map(r=>[r.c,r.pt,r.en,r.out])]);
   $('#clist').innerHTML=all.map(([cat,rows])=>{const m=rows.filter(r=>!f||norm(cat+' '+r[0]+' '+L(r[1],r[2])).includes(f));
-    return m.length?`<h2>${cat}</h2><table class="cl">${m.map(r=>{const key=/^(Tab|Ctrl)/.test(r[0]),ok=inLab(r[0]);return`<tr><td><code>${esc(r[0])}</code></td><td>${esc(L(r[1],r[2]))} ${ok?'':`<span class="tag">${L('fora do laboratório','not in the lab')}</span>`}</td><td>${ok&&!key?`<button data-c="${esc(r[0])}">${icon("term")}${L('No terminal','To terminal')}</button>`:''}</td></tr>`}).join('')}</table>`:''}).join('')||`<p class="mut">${L('Nada encontrado.','Nothing found.')}</p>`;
+    return m.length?`<h2>${cat}</h2><table class="cl">${m.map(r=>{const key=/^(Tab|Ctrl)/.test(r[0]),ok=!r[3]&&inLab(r[0]);return`<tr><td><code>${esc(r[0])}</code></td><td>${esc(L(r[1],r[2]))} ${ok?'':`<span class="tag">${L('fora do laboratório','not in the lab')}</span>`}</td><td>${ok&&!key?`<button data-c="${esc(r[0])}">${icon("term")}${L('No terminal','To terminal')}</button>`:''}</td></tr>`}).join('')}</table>`:''}).join('')||`<p class="mut">${L('Nada encontrado.','Nothing found.')}</p>`;
   $('#clist').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>typeCmd(b.dataset.c));
 }
+
+
+/* ---------- painel de comandos no terminal (lado direito) ---------- */
+const mob=()=>matchMedia('(max-width:900px)').matches,nrm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+let cpq='',cpOpen=new Set(),FLAT=[];
+const cpIsOn=()=>$('#cmdp').classList.contains('on');
+function setCp(on,keep){
+  $('#cmdp').classList.toggle('on',on);const b=$('#b-cmds');b.classList.toggle('on',on);b.setAttribute('aria-expanded',on?'true':'false');
+  if(!keep){db.cp=on?1:0;save()}
+}
+function cpush(c,run){
+  if(!ready){toast(L('Aguarde o Linux ligar.','Wait for Linux to boot.'));return}
+  send(0,'\x15'+clean(c)+(run?'\r':''));
+  if(run){pend.typed=1;const p=P();p.cmds++;update()}
+  if(mob()){setCp(false,true);if(!run)term.focus()}else term.focus()
+}
+function drawCp(){
+  const el=$('#cmdp');if(!el)return;
+  el.innerHTML=`<div class="ph"><b>${L('Comandos','Commands')}</b><input id="cpq" type="search" placeholder="${L('Buscar: rede, cron, disco…','Search: network, cron, disk…')}" aria-label="${L('Buscar comando','Search command')}" value="${esc(cpq)}"><button id="cpx" aria-label="${L('Fechar painel','Close panel')}" title="${L('Fechar painel','Close panel')}">${icon('no')}</button></div><div class="pb" id="cpb"></div><p class="pf">${L('Clique no comando para escrever no terminal e confira antes do Enter. Executar roda na hora.','Click a command to type it into the terminal and check it before Enter. Run executes it right away.')}</p>`;
+  $('#cpq').oninput=e=>{cpq=e.target.value;drawCpb()};$('#cpx').onclick=()=>{setCp(false);$('#b-cmds').focus()};
+  const b=$('#cpb');
+  b.onclick=e=>{const w=e.target.closest('[data-w]'),x=e.target.closest('[data-x]');if(x)cpush(FLAT[x.dataset.x].c,true);else if(w)cpush(FLAT[w.dataset.w].c,false)};
+  b.addEventListener('toggle',e=>{if(cpq.trim())return;const g=+e.target.dataset.g;e.target.open?cpOpen.add(g):cpOpen.delete(g)},true);
+  drawCpb();
+}
+function drawCpb(){
+  const f=nrm(cpq.trim());FLAT=[];let html='';
+  ROWS.forEach((g,gi)=>{
+    const cat=L(g.pt,g.en),m=g.rows.filter(r=>!f||nrm(cat+' '+r.c+' '+L(r.pt,r.en)).includes(f));
+    if(!m.length)return;
+    html+=`<details data-g="${gi}"${f||cpOpen.has(gi)?' open':''}><summary><span>${esc(cat)}</span><small>${m.length}</small></summary>`+m.map(r=>{
+      const key=/^(Tab|Ctrl)/.test(r.c),ok=!r.out&&!key&&inLab(r.c);
+      const d=`<code>${esc(r.c)}</code><small>${esc(L(r.pt,r.en))}${!ok&&!key?` <span class="tag">${L('fora do laboratório','not in the lab')}</span>`:''}</small>`;
+      if(!ok)return`<div class="ci"><div class="cm">${d}</div></div>`;
+      const i=FLAT.push(r)-1;
+      return`<div class="ci"><button class="cc" data-w="${i}" title="${L('Escrever no terminal','Type into the terminal')}">${d}</button>${r.run?`<button class="cr" data-x="${i}" title="${L('Executar agora','Run now')}">${icon('play')}${L('Executar','Run')}</button>`:''}</div>`}).join('')+'</details>'});
+  $('#cpb').innerHTML=html||`<p class="mut">${L('Nenhum comando encontrado.','No command found.')}</p>`;
+}
+$('#b-cmds').onclick=()=>setCp(!cpIsOn());
+$('#cmdp').addEventListener('keydown',e=>{if(e.key==='Escape'&&mob()){setCp(false,true);$('#b-cmds').focus()}});
+const initCp=()=>setCp(db.cp===undefined?!mob():(!mob()&&!!db.cp),true);
 
 /* ---------- distribuicoes e biblioteca ---------- */
 const DIST=[
@@ -444,18 +488,18 @@ function go(v){if(ex&&ex.real&&v!=='exam')return;cur_v=v;document.querySelectorA
   const lg=$('#lang');if(v==='term'){lg.classList.remove('float');$('#tbtns').prepend(lg)}else{lg.classList.add('float');document.body.appendChild(lg)}
   VIEWS[v]&&VIEWS[v]();if(v==='term'){refit();term.focus()}}
 function applyLang(){
-  document.documentElement.lang=EN()?'en':'pt-BR';document.title=`ELBash v0.2.7 · ${L('laboratório Linux','Linux lab')}`;
+  document.documentElement.lang=EN()?'en':'pt-BR';document.title=`ELBash v0.3.0 · ${L('laboratório Linux','Linux lab')}`;
   document.querySelectorAll('nav button').forEach(b=>{const t=LI(NAV[b.dataset.v]);b.querySelector('span').textContent=t;b.title=t;b.setAttribute('aria-label',t)});
-  $('#sub').textContent=L('desenvolvido por KaLeK · v0.2.7','developed by KaLeK · v0.2.7');$('#subm').textContent=L('por KaLeK','by KaLeK');
+  $('#sub').textContent=L('desenvolvido por KaLeK · v0.3.0','developed by KaLeK · v0.3.0');$('#subm').textContent=L('por KaLeK','by KaLeK');
   $('#tsub').innerHTML=L('Linux real (kernel 6.8, bash) · usuário <b>aluno</b> · senha <b>aluno</b>','Real Linux (kernel 6.8, bash) · user <b>aluno</b> · password <b>aluno</b>');
-  $('#b-help').innerHTML=icon('help')+L('Ajuda','Help');$('#b-reboot').innerHTML=icon('reboot')+L('Reiniciar Linux','Restart Linux');
+  $('#b-cmds').innerHTML=icon('side')+L('Comandos','Commands');$('#b-help').innerHTML=icon('help')+L('Ajuda','Help');$('#b-reboot').innerHTML=icon('reboot')+L('Reiniciar Linux','Restart Linux');
   document.querySelectorAll('#lang button').forEach(b=>{const on=b.dataset.lg===db.lang;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
-  drawBoot();drawMission();drawSug();update();VIEWS[cur_v]&&VIEWS[cur_v]();
+  drawBoot();drawMission();drawSug();drawCp();update();VIEWS[cur_v]&&VIEWS[cur_v]();
 }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
 document.querySelectorAll('#lang button').forEach(b=>b.onclick=()=>{const ch=db.lang!==b.dataset.lg;db.lang=b.dataset.lg;save();if(ready){guestLang();if(ch)lastSug={msg:['Os comandos já respondem em português. Para as mensagens do próprio bash (cd, >) mudarem também:','Commands now answer in English. For bash’s own messages (cd, >) to change too:'],c:['exec bash']}}applyLang();drawSug();if(cur_v==='term')term.focus()});
 db.lang=db.lang==='en'?'en':'pt';
-setTheme(THEMES[db.theme]?db.theme:'neon');walker();applyLang();start();
+setTheme(THEMES[db.theme]?db.theme:'neon');walker();applyLang();initCp();start();
 term.onCursorMove(()=>{const b=term.buffer.active,l=b.getLine(b.baseY+b.cursorY),m=l&&l.translateToString(true).match(/^([\w-]+@elbash):([^$#]*)[$#]/);if(m)$('#wtitle').textContent=m[1]+': '+m[2]});
 window.__elb={guest,term,send:s=>send(0,s),ready:()=>ready,Q:Q.length,items:Q};
 })();

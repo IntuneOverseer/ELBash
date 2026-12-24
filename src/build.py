@@ -27,4 +27,4 @@ assert '/*UFONT*/' in h
 h=h.replace('/*UFONT*/',ff)
 lic=open(B+'src/fonts/LICENCA-fonte-Ubuntu.txt',encoding='utf-8').read()
 h=h.replace('</body>','<script type="text/plain" id="licenca-fonte-ubuntu">\n'+lic.replace('</script','<\\/script')+'\n</script>\n</body>') if '</body>' in h else h+'<script type="text/plain" id="licenca-fonte-ubuntu">\n'+lic+'\n</script>\n'
-open('out/ELBash-v0.2.7.html','w',encoding='utf-8').write(h)
+open('out/ELBash-v0.3.0.html','w',encoding='utf-8').write(h)

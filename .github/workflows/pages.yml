@@ -18,9 +18,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download v0.2.7 -R "$GITHUB_REPOSITORY" -p ELBash-v0.2.7.html
-          echo "81060de06adfee1c5a429f7a797b6c4b0923bf20ce658a9d5410a22cdcfdf41a  ELBash-v0.2.7.html" | sha256sum -c -
-          python3 web/web.py ELBash-v0.2.7.html _site/index.html
+          gh release download v0.3.0 -R "$GITHUB_REPOSITORY" -p ELBash-v0.3.0.html
+          echo "93c7ec05472041cebda5a6af4e800b6f36bd58d0cb51c775bce4a667d1763690  ELBash-v0.3.0.html" | sha256sum -c -
+          python3 web/web.py ELBash-v0.3.0.html _site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
@@ -45,3 +45,17 @@ jobs:
           echo "o pacote nao apareceu"; exit 1
       - id: deploy
         uses: actions/deploy-pages@v4
+  fontes:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Copiar as fontes GPL da v0.2.7 para a v0.3.0
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          have=$(gh release view v0.3.0 -R "$GITHUB_REPOSITORY" --json assets --jq '[.assets[].name | select(. == "ELBash-v0.2.7-fontes-gpl.tar" or . == "SHA256-fontes-gpl.txt")] | length')
+          if [ "$have" = "2" ]; then echo "fontes ja anexadas"; exit 0; fi
+          gh release download v0.2.7 -R "$GITHUB_REPOSITORY" -p ELBash-v0.2.7-fontes-gpl.tar -p SHA256-fontes-gpl.txt
+          sha256sum -c SHA256-fontes-gpl.txt
+          gh release upload v0.3.0 ELBash-v0.2.7-fontes-gpl.tar SHA256-fontes-gpl.txt -R "$GITHUB_REPOSITORY" --clobber

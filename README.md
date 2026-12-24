@@ -9,7 +9,7 @@ Desenvolvido por KaLeK · Developed by KaLeK
 </p>
 
 **Abrir no navegador / Open in your browser:** https://intuneoverseer.github.io/ELBash/  
-Para usar sem internet / For offline use: [baixar o .zip / download the .zip](https://github.com/IntuneOverseer/ELBash/releases/download/v0.2.7/ELBash-v0.2.7.zip)
+Para usar sem internet / For offline use: [baixar o .zip / download the .zip](https://github.com/IntuneOverseer/ELBash/releases/download/v0.3.0/ELBash-v0.3.0.zip)
 
 <p>
 <a href="#conheça-o-elbash"><img src="docs/btn-conheca.png" alt="Conheça o ELBash" height="48"></a>
@@ -31,6 +31,7 @@ Um Linux de verdade dentro do navegador, para treinar comandos e se preparar par
 
 ### O que tem
 - Terminal com Linux real (kernel 6.8, bash, Ubuntu 18.04 i386), usando v86
+- Painel de comandos ao lado do terminal: busca, automação, configuração, rede e disco; clique para escrever ou Executar
 - Dica de comando quando você digita errado
 - 300 simulados numerados por nível, com o modo "Simulado real"
 - Questões em modo **Desafio** (30, 50, 100, 200 ou quantas quiser, com a nota no final) ou modo **Estudo** (resposta na hora)
@@ -41,6 +42,9 @@ Os simulados são material de estudo, não a prova oficial da LPI.
 Limites: sem rede dentro do Linux, sem systemd, e os arquivos criados somem ao recarregar.
 
 ## Telas / Screens
+**Painel de comandos ao lado do terminal** · *Command panel next to the terminal*
+![Painel de comandos / Command panel](docs/6-painel.png)
+
 **Simulados: cada um guarda o seu resultado** · *Mock exams keep their own results*
 ![Lista de simulados / Mock exam list](docs/2-simulados.png)
 
@@ -66,6 +70,7 @@ A real Linux running inside your browser, to practise commands and get ready for
 
 ### What is inside
 - Terminal with a real Linux (kernel 6.8, bash, Ubuntu 18.04 i386), powered by v86
+- A command panel next to the terminal: search, automation, configuration, network and disk; click to type it or press Run
 - A command tip when you mistype
 - 300 numbered mock exams per level, with a "Real exam mode"
 - Questions in **Challenge** mode (30, 50, 100, 200 or any number, score at the end) or **Study** mode (answer right away)

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ELBash v0.2.7 · laboratório Linux</title>
+<title>ELBash v0.3.0 · laboratório Linux</title>
 <style>
 /*XTERMCSS*/
 :root{--bg:#07070f;--panel:#10101fe6;--line:#2a2a55;--tx:#e8e9ff;--mut:#9ca0c8;--a:#00eaff;--b:#ff2bd6;--ok:#3dff9a;--bad:#ff5c6c;--term:#05050c;--f:system-ui,Segoe UI,Roboto,sans-serif}
@@ -43,6 +43,32 @@ a{color:var(--a)}
 #term{height:100%;overflow:hidden}
 /*UFONT*/
 #winbar{display:none}
+/* painel de comandos do terminal (lado direito) */
+#twrap{flex:1;min-height:200px;display:flex;gap:10px;min-width:0;position:relative}
+#twrap #termbox{flex:1;min-width:0;min-height:0}
+#cmdp{display:none;flex:none;width:clamp(300px,34%,400px);flex-direction:column;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:linear-gradient(var(--panel),var(--panel)),var(--bg)}
+#cmdp.on{display:flex}
+#cmdp .ph{display:flex;gap:8px;align-items:center;padding:10px;border-bottom:1px solid var(--line)}
+#cmdp .ph b{color:var(--a);font-size:15px}
+#cmdp .ph input{flex:1;min-width:0;font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:7px 9px}
+#cmdp .ph button{padding:6px 8px;display:flex}
+#cmdp .pb{flex:1;overflow:auto;padding:4px 10px 10px}
+#cmdp details{border-bottom:1px solid var(--line)}
+#cmdp summary{cursor:pointer;padding:11px 2px;font-weight:700;color:var(--b);font-size:14px;list-style:none;display:flex;justify-content:space-between;gap:8px;min-height:40px;align-items:center}
+#cmdp summary::-webkit-details-marker{display:none}
+#cmdp summary small{color:var(--mut);font-weight:400}
+#cmdp summary:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+#cmdp .ci{display:flex;gap:6px;align-items:stretch;margin:0 0 6px}
+#cmdp .cc{flex:1;min-width:0;text-align:left;display:block;padding:7px 9px;border-radius:8px}
+#cmdp .cc code,#cmdp .cm code{display:block;font-weight:700;overflow-wrap:anywhere;font-size:12.5px}
+#cmdp .cc small,#cmdp .cm small{display:block;color:var(--mut);margin-top:2px;font-size:12px;line-height:1.35;overflow-wrap:anywhere}
+#cmdp .cm{flex:1;min-width:0;padding:7px 9px;border:1px dashed var(--line);border-radius:8px}
+#cmdp .cr{flex:none;display:flex;align-items:center;gap:5px;padding:6px 9px;font-size:12px;border-color:var(--a);color:var(--a)}
+#cmdp .cr svg.i{width:15px;height:15px}
+#cmdp .pf{margin:0;padding:8px 10px;border-top:1px solid var(--line);font-size:12px;color:var(--mut)}
+#b-cmds.on{border-color:var(--a);background:color-mix(in srgb,var(--a) 14%,transparent)}
+@media(max-width:900px){#cmdp{position:absolute;z-index:6;top:0;right:0;bottom:0;width:min(94%,390px);box-shadow:-12px 0 32px #000a}#cmdp .cr{padding:8px 10px}#cmdp summary,#cmdp .cc{min-height:44px}#cmdp .ph{flex-wrap:wrap}#cmdp .ph b{flex:1}#cmdp .ph input{order:3;flex:1 1 100%;min-height:42px}#cmdp #cpx{min-height:40px;min-width:44px;justify-content:center}}
+
 /* temas inspirados no Ubuntu */
 [data-t=berinjela]{--bg:#220817;--panel:#3a1230eb;--line:#6b3a5c;--tx:#fbf3f7;--mut:#d3b8c9;--a:#ff8552;--b:#ffb08c;--ok:#8ae234;--bad:#ff7b72;--term:#300a24;--f:Ubuntu,system-ui,sans-serif}
 [data-t=laranja]{--bg:#f6f4f2;--panel:#fffffff5;--line:#dcd3cf;--tx:#24141d;--mut:#63525c;--a:#b23c0c;--b:#772953;--ok:#1d6b2f;--bad:#b3261e;--term:#300a24;--f:Ubuntu,system-ui,sans-serif}
@@ -123,7 +149,7 @@ table{border-collapse:collapse;width:100%;max-width:620px}td,th{border-bottom:1p
 </head>
 <body data-t="neon">
 <canvas id="fx" aria-hidden="true"></canvas>
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-term" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></symbol><symbol id="i-miss" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></symbol><symbol id="i-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-1 .7-1.5 1.2-1.5 2.3M12 17h.01"/></symbol><symbol id="i-exam" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M12 2v3"/></symbol><symbol id="i-cmds" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 5l2 1-2 1M3 11l2 1-2 1M3 17l2 1-2 1"/></symbol><symbol id="i-dist" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5"/></symbol><symbol id="i-lib" viewBox="0 0 24 24"><path d="M12 6c-2-1.6-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5c-3-.5-6-.1-8 1.5zM12 6v14"/></symbol><symbol id="i-rank" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 01-10 0zM7 6H4v1a3 3 0 003 3M17 6h3v1a3 3 0 01-3 3M12 14v4M8 21h8M9 18h6"/></symbol><symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 000 18z" fill="currentColor"/></symbol><symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v9M6.5 7a8 8 0 1011 0"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></symbol><symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c-1 1-2 5-2 5s4-1 5-2M9 14l-3-2c3-6 8-9 15-9 0 7-3 12-9 15l-2-3z"/><circle cx="15" cy="9" r="1.6"/></symbol><symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 18h18M3 7l4 6 5-8 5 8 4-6-2 11H5z"/></symbol><symbol id="i-books" viewBox="0 0 24 24"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16 5l3.5-1 3 15-3.5 1z"/></symbol><symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 3c1 4 6 5 6 11a6 6 0 01-12 0c0-3 2-4 2-6 2 1 2 3 2 3 2-2 2-5 2-8z"/></symbol><symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11.5V16c3 3 9 3 12 0v-4.5M22 9v6"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 11c.6.5 1 1.200 1 2h5c0-.8.4-1.5 1-2A6 6 0 0012 3z"/></symbol><symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol><symbol id="i-reboot" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2 6M20 4v7h-7"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol><symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></symbol><symbol id="i-ok" viewBox="0 0 24 24"><path d="M4 13l5 5L20 6"/></symbol><symbol id="i-no" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol></svg>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol id="i-term" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9l3 3-3 3M13 15h4"/></symbol><symbol id="i-miss" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4"/></symbol><symbol id="i-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-1 .7-1.5 1.2-1.5 2.3M12 17h.01"/></symbol><symbol id="i-exam" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6M12 2v3"/></symbol><symbol id="i-cmds" viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M3 5l2 1-2 1M3 11l2 1-2 1M3 17l2 1-2 1"/></symbol><symbol id="i-dist" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5"/></symbol><symbol id="i-lib" viewBox="0 0 24 24"><path d="M12 6c-2-1.6-5-2-8-1.5V19c3-.5 6 0 8 1.5 2-1.5 5-2 8-1.5V4.5c-3-.5-6-.1-8 1.5zM12 6v14"/></symbol><symbol id="i-rank" viewBox="0 0 24 24"><path d="M7 4h10v5a5 5 0 01-10 0zM7 6H4v1a3 3 0 003 3M17 6h3v1a3 3 0 01-3 3M12 14v4M8 21h8M9 18h6"/></symbol><symbol id="i-theme" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 000 18z" fill="currentColor"/></symbol><symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v9M6.5 7a8 8 0 1011 0"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></symbol><symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c-1 1-2 5-2 5s4-1 5-2M9 14l-3-2c3-6 8-9 15-9 0 7-3 12-9 15l-2-3z"/><circle cx="15" cy="9" r="1.6"/></symbol><symbol id="i-crown" viewBox="0 0 24 24"><path d="M3 18h18M3 7l4 6 5-8 5 8 4-6-2 11H5z"/></symbol><symbol id="i-books" viewBox="0 0 24 24"><path d="M4 4h4v16H4zM10 4h4v16h-4zM16 5l3.5-1 3 15-3.5 1z"/></symbol><symbol id="i-fire" viewBox="0 0 24 24"><path d="M12 3c1 4 6 5 6 11a6 6 0 01-12 0c0-3 2-4 2-6 2 1 2 3 2 3 2-2 2-5 2-8z"/></symbol><symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11.5V16c3 3 9 3 12 0v-4.5M22 9v6"/></symbol><symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 11c.6.5 1 1.200 1 2h5c0-.8.4-1.5 1-2A6 6 0 0012 3z"/></symbol><symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 01-1 1H5a1 1 0 01-1-1V7a1 1 0 011-1h5"/></symbol><symbol id="i-side" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></symbol><symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol><symbol id="i-reboot" viewBox="0 0 24 24"><path d="M20 11a8 8 0 10-2 6M20 4v7h-7"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5l11 7-11 7z"/></symbol><symbol id="i-prev" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 15-5 16 0"/></symbol><symbol id="i-ok" viewBox="0 0 24 24"><path d="M4 13l5 5L20 6"/></symbol><symbol id="i-no" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol></svg>
 <nav aria-label="Menu">
   <div class="logo">ELBash</div><div class="sub" id="sub"></div><div class="subm" id="subm"></div>
   <button data-v="term" class=on><svg class="i" aria-hidden="true"><use href="#i-term"/></svg><span></span></button>
@@ -140,9 +166,9 @@ table{border-collapse:collapse;width:100%;max-width:620px}td,th{border-bottom:1p
 <main>
   <section id="s-term" class="on">
     <div class="row"><h1 style="margin:0">Terminal</h1><span class="mut" id="tsub"></span>
-      <span style="margin-left:auto" class="row" id="tbtns"><span id="lang" role="group" aria-label="Idioma / Language"><button data-lg="pt">PT</button><button data-lg="en">EN</button></span><button id="b-help"></button><button id="b-reboot"></button></span></div>
+      <span style="margin-left:auto" class="row" id="tbtns"><span id="lang" role="group" aria-label="Idioma / Language"><button data-lg="pt">PT</button><button data-lg="en">EN</button></span><button id="b-cmds" aria-controls="cmdp" aria-expanded="false"></button><button id="b-help"></button><button id="b-reboot"></button></span></div>
     <div id="mbar" class="card" hidden></div>
-    <div id="termbox"><div id="boot"><div><b id="bootmsg"></b><p class="mut" id="bootsub"></p></div></div><div id="winbar" aria-hidden="true"><span id="wtitle">aluno@elbash: ~</span><span class="wc"><i></i><i></i><i class="x"></i></span></div><div id="term"></div></div>
+    <div id="twrap"><div id="termbox"><div id="boot"><div><b id="bootmsg"></b><p class="mut" id="bootsub"></p></div></div><div id="winbar" aria-hidden="true"><span id="wtitle">aluno@elbash: ~</span><span class="wc"><i></i><i></i><i class="x"></i></span></div><div id="term"></div></div><aside id="cmdp" aria-label="Comandos" role="complementary"></aside></div>
     <div id="sug" class="card" hidden aria-live="polite"></div>
   </section>
   <section id="s-miss"></section>
